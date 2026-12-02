@@ -1,0 +1,11 @@
+{
+  "description": "Official documentation interoperability vector; independently recalculated locally",
+  "source_url": "https://waha.devlike.pro/docs/how-to/events/",
+  "synthetic_test_key": "my-secret-key",
+  "body_utf8_without_trailing_newline": "{\"event\":\"message\",\"session\":\"default\",\"engine\":\"WEBJS\"}",
+  "headers": {
+    "X-Webhook-Hmac-Algorithm": "sha512",
+    "X-Webhook-Hmac": "208f8a55dde9e05519e898b10b89bf0d0b3b0fdf11fdbf09b6b90476301b98d8097c462b2b17a6ce93b6b47a136cf2e78a33a63f6752c2c1631777076153fa89"
+  },
+  "verified_on": "2026-12-02"
+}

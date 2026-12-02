@@ -1,0 +1,1153 @@
+{
+  "sourceRepository": "ClaudioHideki/BrokerJRCIA",
+  "sourceCommit": "029818594b846ed0314d54c79d38239ddf5ec65a",
+  "targetRepository": "weltonJRC/BROKER-B-",
+  "auditMode": "READ_ONLY",
+  "scope": "static source evidence and proposed preservation gates; no implementation or live proof",
+  "inventoryMode": "Static YAML with anchors and in-file extends resolved; no env_file values read, no Docker commands, no deployment proof",
+  "baseServiceCount": 15,
+  "overlayAdditionalServiceCount": 1,
+  "services": [
+    {
+      "name": "web",
+      "source": "infra/dokploy/compose.yaml:104",
+      "baseImageReference": "${JRC_WEB_IMAGE:?required}",
+      "entrypoint": null,
+      "commandSource": null,
+      "entrypointNote": "Image default; inspect Dockerfile/CMD",
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "edge",
+        "backend",
+        "dokploy-network",
+        "default"
+      ],
+      "environmentKeysOnly": [
+        "API_ORIGIN"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "256m",
+      "cpus": 0.5,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "api",
+      "source": "infra/dokploy/compose.yaml:151",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": null,
+      "commandSource": null,
+      "entrypointNote": "Image default; inspect Dockerfile/CMD",
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "GUIDED_SETUP_TENANTS",
+        "HISTORY_EVOLUTION_DATABASES_JSON",
+        "HISTORY_EVOLUTION_DATABASE_URL",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_S3_ACCESS_KEY_ID",
+        "MEDIA_S3_BUCKET",
+        "MEDIA_S3_DEDICATED_BUCKET",
+        "MEDIA_S3_ENDPOINT",
+        "MEDIA_S3_PROFILE",
+        "MEDIA_S3_REGION",
+        "MEDIA_S3_REQUEST_TIMEOUT_MS",
+        "MEDIA_S3_SECRET_ACCESS_KEY",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MEDIA_STORAGE_DRIVER",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PLATFORM_DATABASE_URL",
+        "PLATFORM_LOGIN_MODE",
+        "PLATFORM_MFA_KEY",
+        "PLATFORM_ORIGIN",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_GROUP_INGRESS_CUSTODY_SCOPES",
+        "QR_INBOUND_NOTICE_SCOPES",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "1g",
+      "cpus": 1,
+      "healthcheckDeclared": true
+    },
+    {
+      "name": "worker",
+      "source": "infra/dokploy/compose.yaml:211",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/messaging-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/messaging-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_FIRST_CONTACT_INTEGRATIONS",
+        "CHATWOOT_GROUP_HUMAN_ASSIGNMENT_TARGETS",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_S3_ACCESS_KEY_ID",
+        "MEDIA_S3_BUCKET",
+        "MEDIA_S3_DEDICATED_BUCKET",
+        "MEDIA_S3_ENDPOINT",
+        "MEDIA_S3_PROFILE",
+        "MEDIA_S3_REGION",
+        "MEDIA_S3_REQUEST_TIMEOUT_MS",
+        "MEDIA_S3_SECRET_ACCESS_KEY",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MEDIA_STORAGE_DRIVER",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "MESSAGING_WORKER_MODE",
+        "MESSAGING_WORKER_SHARD",
+        "MESSAGING_WORKER_SHARDS",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_GROUP_INGRESS_CUSTODY_SCOPES",
+        "QR_INBOUND_NOTICE_SCOPES",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON",
+        "WORKER_HEARTBEAT_FILE"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "768m",
+      "cpus": 1,
+      "healthcheckDeclared": true
+    },
+    {
+      "name": "live-mirror-worker",
+      "source": "infra/dokploy/compose.yaml:275",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/messaging-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/messaging-worker.ts",
+      "entrypointNote": null,
+      "extends": {
+        "service": "worker"
+      },
+      "profiles": [
+        "live-mirror-canary"
+      ],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_FIRST_CONTACT_INTEGRATIONS",
+        "CHATWOOT_GROUP_HUMAN_ASSIGNMENT_TARGETS",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_S3_ACCESS_KEY_ID",
+        "MEDIA_S3_BUCKET",
+        "MEDIA_S3_DEDICATED_BUCKET",
+        "MEDIA_S3_ENDPOINT",
+        "MEDIA_S3_PROFILE",
+        "MEDIA_S3_REGION",
+        "MEDIA_S3_REQUEST_TIMEOUT_MS",
+        "MEDIA_S3_SECRET_ACCESS_KEY",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MEDIA_STORAGE_DRIVER",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "MESSAGING_WORKER_LANE",
+        "MESSAGING_WORKER_MIRROR_TARGET_JSON",
+        "MESSAGING_WORKER_MODE",
+        "MESSAGING_WORKER_ORGANIZATIONS",
+        "MESSAGING_WORKER_SHARD",
+        "MESSAGING_WORKER_SHARDS",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_GROUP_INGRESS_CUSTODY_SCOPES",
+        "QR_INBOUND_NOTICE_SCOPES",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON",
+        "WORKER_HEARTBEAT_FILE"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "768m",
+      "cpus": 1,
+      "healthcheckDeclared": true
+    },
+    {
+      "name": "automation-worker",
+      "source": "infra/dokploy/compose.yaml:288",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/automation-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/automation-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "AUTOMATION_WORKER_INTERVAL_MS",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "512m",
+      "cpus": 0.75,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "automation-io-worker",
+      "source": "infra/dokploy/compose.yaml:314",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/automation-io-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/automation-io-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        },
+        "automation-sandbox": {
+          "condition": "service_started"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress",
+        "sandbox"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_IO_WORKER_INTERVAL_MS",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_SANDBOX_TOKEN",
+        "AUTOMATION_SANDBOX_URL",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "512m",
+      "cpus": 0.75,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "partner-events-worker",
+      "source": "infra/dokploy/compose.yaml:346",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/partner-events-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/partner-events-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [
+        "partner-api"
+      ],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "DATABASE_URL",
+        "NODE_ENV",
+        "PARTNER_EVENTS_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "PARTNER_EVENTS_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "PARTNER_EVENTS_WORKER_DB_POOL_MAX",
+        "PARTNER_EVENTS_WORKER_INTERVAL_MS",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "256m",
+      "cpus": 0.25,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "scheduler-worker",
+      "source": "infra/dokploy/compose.yaml:370",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/scheduler-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/scheduler-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [
+        "API_APP_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_APP_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_APP_DB_POOL_MAX",
+        "API_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_AUTH_DB_POOL_MAX",
+        "API_KEY_HMAC_SECRET",
+        "API_PLATFORM_DB_POOL_CONNECT_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_IDLE_TIMEOUT_MS",
+        "API_PLATFORM_DB_POOL_MAX",
+        "AUTH_DATABASE_URL",
+        "AUTOMATION_IO_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_IO_WORKER_DB_POOL_MAX",
+        "AUTOMATION_RUNTIME_V2_ENABLED",
+        "AUTOMATION_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "AUTOMATION_WORKER_DB_POOL_MAX",
+        "BROWSER_CSRF_SECRET",
+        "CHALLENGE_ENCRYPTION_KEY",
+        "CHATWOOT_BASE_URL",
+        "CHATWOOT_CONTROL_ENABLED",
+        "CHATWOOT_EMBED_ENABLED",
+        "CHATWOOT_EXTERNAL_DESTINATIONS_ENABLED",
+        "CHATWOOT_HUMAN_GROUP_INGRESS_ORGANIZATIONS",
+        "CHATWOOT_HUMAN_REPLY_RESUME_SCOPES",
+        "CHATWOOT_MEDIA_ORIGINS",
+        "CHATWOOT_NATIVE_GREETING_INTEGRATIONS",
+        "CHATWOOT_PLATFORM_TOKEN",
+        "CHATWOOT_PRE_DISPATCH_TIMEOUT_ORGANIZATIONS",
+        "CHATWOOT_STATUS_RECEIPT_RECOVERY_ORGANIZATIONS",
+        "CONSOLE_ALLOWED_ORIGINS",
+        "CONSOLE_COOKIE_SECURE",
+        "CREDENTIAL_VAULT_KEYS_JSON",
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "EVOLUTION_GROUP_CATALOG_METADATA_ONLY_ORGANIZATION_ID",
+        "IDENTITY_RATE_LIMIT_HMAC_SECRET",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "IP_RATE_LIMIT_HMAC_SECRET",
+        "JWT_SECRET",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MESSAGING_AUTH_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_AUTH_DB_POOL_MAX",
+        "MESSAGING_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "MESSAGING_WORKER_DB_POOL_MAX",
+        "META_APP_ID",
+        "META_APP_SECRET",
+        "META_ASSET_BINDINGS_JSON",
+        "META_CREDENTIALS_JSON",
+        "META_GRAPH_VERSION",
+        "META_SIGNUP_CONFIG_ID",
+        "META_TOKEN_ENCRYPTION_KEY",
+        "META_WEBHOOK_VERIFY_TOKEN",
+        "NODE_ENV",
+        "PARTNER_WEBHOOK_ENCRYPTION_KEY",
+        "PUBLIC_INGRESS_IP_LIMIT_PER_MINUTE",
+        "PUBLIC_INGRESS_RESOURCE_LIMIT_PER_MINUTE",
+        "PUBLIC_ORIGIN",
+        "QR_DISPATCH_TRACE_ORGANIZATIONS",
+        "QR_WEBHOOK_ORIGIN",
+        "QR_WEBHOOK_SIGNING_KEY",
+        "REDIS_URL",
+        "REFRESH_TOKEN_HASH_SECRET",
+        "SCHEDULER_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "SCHEDULER_WORKER_DB_POOL_MAX",
+        "SCHEDULER_WORKER_INTERVAL_MS",
+        "SUPPORT_RESPONSE_HOURS",
+        "TYPEBOT_ORIGINS_JSON"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "256m",
+      "cpus": 0.25,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "history-import-worker",
+      "source": "infra/dokploy/compose.yaml:395",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/history-import-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/history-import-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [
+        "DATABASE_URL",
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "HISTORY_EVOLUTION_DATABASES_JSON",
+        "HISTORY_EVOLUTION_DATABASE_URL",
+        "HISTORY_IMPORT_WORKER_DB_POOL_MAX",
+        "HISTORY_IMPORT_WORKER_INTERVAL_MS",
+        "NODE_ENV",
+        "QR_WEBHOOK_SIGNING_KEY"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "256m",
+      "cpus": 0.25,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "lifecycle-worker",
+      "source": "infra/dokploy/compose.yaml:420",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/lifecycle-worker.js",
+        "--watch"
+      ],
+      "commandSource": "apps/api/src/commands/lifecycle-worker.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "api": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "INTEGRATION_ENCRYPTION_KEY",
+        "LIFECYCLE_DATABASE_URL",
+        "LIFECYCLE_WORKER_DB_POOL_CONNECT_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_IDLE_TIMEOUT_MS",
+        "LIFECYCLE_WORKER_DB_POOL_MAX",
+        "LIFECYCLE_WORKER_INTERVAL_MS",
+        "MEDIA_S3_ACCESS_KEY_ID",
+        "MEDIA_S3_BUCKET",
+        "MEDIA_S3_DEDICATED_BUCKET",
+        "MEDIA_S3_ENDPOINT",
+        "MEDIA_S3_PROFILE",
+        "MEDIA_S3_REGION",
+        "MEDIA_S3_REQUEST_TIMEOUT_MS",
+        "MEDIA_S3_SECRET_ACCESS_KEY",
+        "MEDIA_STORAGE_BYTES_PER_ORGANIZATION",
+        "MEDIA_STORAGE_DRIVER"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "256m",
+      "cpus": 0.25,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "automation-sandbox",
+      "source": "infra/dokploy/compose.yaml:464",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "--max-old-space-size=128",
+        "apps/api/dist/commands/automation-sandbox.js"
+      ],
+      "commandSource": "apps/api/src/commands/automation-sandbox.ts",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {},
+      "networks": [
+        "sandbox"
+      ],
+      "environmentKeysOnly": [
+        "AUTOMATION_SANDBOX_PORT",
+        "AUTOMATION_SANDBOX_TOKEN"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "memoryLimit": "160m",
+      "cpus": 0.5,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "migrate",
+      "source": "infra/dokploy/compose.yaml:490",
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "infra/app/provision.mjs"
+      ],
+      "commandSource": "infra/app/provision.mjs",
+      "entrypointNote": null,
+      "extends": null,
+      "profiles": [
+        "maintenance"
+      ],
+      "dependsOn": {
+        "postgres": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [
+        "EVOLUTION_DB_PASSWORD",
+        "JRC_APP_PASSWORD",
+        "JRC_AUTH_PASSWORD",
+        "JRC_LIFECYCLE_PASSWORD",
+        "JRC_PLATFORM_PASSWORD",
+        "MIGRATION_DATABASE_URL"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [],
+      "readOnly": false,
+      "capDrop": [],
+      "memoryLimit": null,
+      "cpus": null,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "postgres",
+      "source": "infra/dokploy/compose.yaml:518",
+      "baseImageReference": "postgres:16.4-alpine@sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c",
+      "entrypoint": null,
+      "commandSource": null,
+      "entrypointNote": "Image default; inspect Dockerfile/CMD",
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {},
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [
+        "POSTGRES_DB",
+        "POSTGRES_PASSWORD"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [
+        "postgres_data:/var/lib/postgresql/data"
+      ],
+      "readOnly": false,
+      "capDrop": [],
+      "memoryLimit": "2g",
+      "cpus": 2,
+      "healthcheckDeclared": true
+    },
+    {
+      "name": "redis",
+      "source": "infra/dokploy/compose.yaml:544",
+      "baseImageReference": "redis:7.4.0-alpine@sha256:c35af3bbcef51a62c8bae5a9a563c6f1b60d7ebaea4cb5a3ccbcc157580ae098",
+      "entrypoint": null,
+      "commandSource": null,
+      "entrypointNote": "Image default; inspect Dockerfile/CMD",
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {},
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [],
+      "fleetOverlayEnvFile": false,
+      "volumes": [
+        "redis_data:/data"
+      ],
+      "readOnly": false,
+      "capDrop": [],
+      "memoryLimit": "512m",
+      "cpus": 0.5,
+      "healthcheckDeclared": true
+    },
+    {
+      "name": "evolution",
+      "source": "infra/dokploy/compose.yaml:580",
+      "baseImageReference": "${EVOLUTION_ENGINE_IMAGE:?required}",
+      "entrypoint": null,
+      "commandSource": null,
+      "entrypointNote": "Image default; inspect Dockerfile/CMD",
+      "extends": null,
+      "profiles": [],
+      "dependsOn": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend",
+        "egress"
+      ],
+      "environmentKeysOnly": [
+        "AUTHENTICATION_API_KEY",
+        "CACHE_REDIS_ENABLED",
+        "CACHE_REDIS_PREFIX_KEY",
+        "CACHE_REDIS_SAVE_INSTANCES",
+        "CACHE_REDIS_URI",
+        "CONFIG_SESSION_PHONE_CLIENT",
+        "CONFIG_SESSION_PHONE_NAME",
+        "DATABASE_CONNECTION_CLIENT_NAME",
+        "DATABASE_CONNECTION_URI",
+        "DATABASE_PROVIDER",
+        "DATABASE_SAVE_DATA_CHATS",
+        "DATABASE_SAVE_DATA_CONTACTS",
+        "DATABASE_SAVE_DATA_HISTORIC",
+        "DATABASE_SAVE_DATA_INSTANCE",
+        "DATABASE_SAVE_DATA_NEW_MESSAGE",
+        "DATABASE_SAVE_MESSAGE_UPDATE",
+        "SERVER_PORT",
+        "SERVER_TYPE"
+      ],
+      "fleetOverlayEnvFile": false,
+      "volumes": [
+        "engine_instances:/evolution/instances"
+      ],
+      "readOnly": false,
+      "capDrop": [],
+      "memoryLimit": "2g",
+      "cpus": 2,
+      "healthcheckDeclared": false
+    },
+    {
+      "name": "fleet-register",
+      "source": "infra/dokploy/compose.fleet.yaml:20",
+      "overlayOnly": true,
+      "baseImageReference": "${JRC_API_IMAGE:?required}",
+      "entrypoint": [
+        "node",
+        "apps/api/dist/commands/evolution-fleet-register.js"
+      ],
+      "commandSource": "apps/api/src/commands/evolution-fleet-register.ts",
+      "profiles": [
+        "maintenance"
+      ],
+      "dependsOn": {
+        "postgres": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "backend"
+      ],
+      "environmentKeysOnly": [
+        "EVOLUTION_API_KEY",
+        "EVOLUTION_BASE_URL",
+        "MIGRATION_DATABASE_URL",
+        "QR_WEBHOOK_SIGNING_KEY"
+      ],
+      "fleetOverlayEnvFile": true,
+      "volumes": [],
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "healthcheckDeclared": false
+    }
+  ],
+  "declaredNetworks": {
+    "edge": null,
+    "backend": {
+      "internal": true
+    },
+    "egress": null,
+    "sandbox": {
+      "internal": true
+    },
+    "dokploy-network": {
+      "external": true
+    }
+  },
+  "declaredVolumeNames": [
+    "engine_instances",
+    "postgres_data",
+    "redis_data"
+  ],
+  "externalDependencies": [
+    {
+      "name": "S3/private media storage",
+      "note": "Configured through environment; not a service in this Compose; PostgreSQL media driver also present"
+    },
+    {
+      "name": "JRC Conversas",
+      "note": "External URL/control plane; Rails/Sidekiq/PostgreSQL/Redis belong to separate JR inventory"
+    },
+    {
+      "name": "Typebot/HTTP/SQL/AI destinations",
+      "note": "External integration origins/credentials; preserve allowlists and vault"
+    },
+    {
+      "name": "Dokploy/Traefik network",
+      "note": "External dokploy-network; retain host-specific route review for new stack"
+    }
+  ],
+  "implementationGaps": [
+    "Add separately pinned WAHA/GOWS image/service and own session storage; keep Evolution optional for legacy records",
+    "Make Evolution env required only for configured legacy engines, add selected-provider configuration to every runtime entrypoint",
+    "Add history-import-worker to provider/fleet overlay and V2 journal/source key/origin/media wiring when enabled",
+    "Separate Broker provision from unconditional Evolution role/database creation; implement enum migration commit boundary",
+    "Add origin-journal worker/dispatcher storage and health according to WAHA/GOWS patch design; stock webhook is not a substitute",
+    "Preserve private networks, service roles, pool budgets, read-only/cap_drop and per-worker health/heartbeat",
+    "No copying of production credentials, databases, auth state, images with runtime state or volumes into the new repo"
+  ]
+}

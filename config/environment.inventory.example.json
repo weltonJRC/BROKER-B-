@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "configuration_required_before_deployment",
+  "project": "Broker-B",
+  "repository": "https://github.com/weltonJRC/BROKER-B-",
+  "dokploy": {
+    "new_compose_url": null,
+    "server": null,
+    "architecture": null,
+    "external_network": "dokploy-network",
+    "certresolver": null
+  },
+  "broker": {
+    "public_origin": null,
+    "api_image_digest": null,
+    "web_image_digest": null,
+    "waha_custom_image_digest": null,
+    "release_commit": null
+  },
+  "jrconversa": {
+    "origin": null,
+    "pilot_account_id": null,
+    "pilot_inbox_id": null,
+    "service_user_id": null,
+    "runtime_commit": null,
+    "runtime_image_digest": null,
+    "rails_sidekiq_same_revision": null
+  },
+  "tenant": {
+    "organization_id": null,
+    "provider_account_id": null,
+    "instance_id": null,
+    "integration_id": null,
+    "engine_node_id": null,
+    "session_name": null,
+    "generation": null
+  },
+  "storage": {
+    "mode": "postgres_or_private_s3",
+    "dedicated_bucket": null,
+    "retention_policy": null
+  },
+  "secrets": "Store only secret names in this inventory. Values belong in the deployment secret store.",
+  "physical_acceptance": {
+    "paired_identity": false,
+    "inbound_outbound_text": false,
+    "media": false,
+    "acks": false,
+    "groups": false,
+    "restarts": false,
+    "cross_tenant_denied": false
+  }
+}

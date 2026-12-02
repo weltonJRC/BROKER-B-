@@ -1,0 +1,16 @@
+# Segredos e estado operacional; exemplos permanecem versionados.
+.env
+.env.*
+!.env.example
+**/.sessions/
+**/.media/
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+__pycache__/
+*.pyc
+.validation/
+*.log
+# A base importada tem regras adicionais: unir, não substituir.

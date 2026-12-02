@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-02T15:20:51.172149+00:00",
+  "purpose": "Candidate patch pins for isolated Broker B Compose while preserving PostgreSQL 16 and Redis 7.4 baselines",
+  "images": [
+    {
+      "repository": "docker.io/library/postgres",
+      "requested_alias": "16-alpine",
+      "candidate_tag": "16.16-alpine3.24",
+      "previous_baseline_version": "16.4",
+      "checked_at_utc": "2026-12-02T15:20:17.752339+00:00",
+      "status": "verified_public_registry_metadata",
+      "sources": {
+        "hub_tag_api": "https://hub.docker.com/v2/repositories/library/postgres/tags/16-alpine",
+        "registry_manifest": "https://registry-1.docker.io/v2/library/postgres/manifests/16-alpine",
+        "official_image_page": "https://hub.docker.com/_/postgres",
+        "hub_layers_page": "https://hub.docker.com/layers/library/postgres/16-alpine?tab=layers"
+      },
+      "scope": "Read-only public metadata; no pull layers, execution, DB migration, deployment or production changes",
+      "index_digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "index_content_digest_header": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "index_media_type": "application/vnd.oci.image.index.v1+json",
+      "index_digest_hash_verified": true,
+      "platforms": [
+        {
+          "os": "linux",
+          "architecture": "amd64",
+          "variant": null,
+          "manifest_digest": "sha256:9d9e487c1bd6413c52ccb3c02f46c8e37fa1e1d1a32a84519eb4e68d0ad1da30"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm",
+          "variant": "v6",
+          "manifest_digest": "sha256:f9033c333585b55661ab030434d48fa578b1d7c148af5286da91f9eefdbeee18"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm",
+          "variant": "v7",
+          "manifest_digest": "sha256:ec58755b53caefae5d29141db9c9c8cbf82985491198dd281ee5d340ff2bc737"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm64",
+          "variant": "v8",
+          "manifest_digest": "sha256:ddc1c45d23db7f0702f5a2727e28f24cbb75746f625c8c5083a190e50cf01740"
+        },
+        {
+          "os": "linux",
+          "architecture": "386",
+          "variant": null,
+          "manifest_digest": "sha256:ec01575596ef6fecee0f5915bcff67ec9d832dadf8934f76dfa07a85cab20f5d"
+        },
+        {
+          "os": "linux",
+          "architecture": "ppc64le",
+          "variant": null,
+          "manifest_digest": "sha256:185f550856f9a93728a33098d4439b96fe046e161083a5116a91021acb2f609c"
+        },
+        {
+          "os": "linux",
+          "architecture": "riscv64",
+          "variant": null,
+          "manifest_digest": "sha256:0619e1e31ed680afb4ee5ea553876f7b5c2e5cc60eda102e023d5bc40b403276"
+        },
+        {
+          "os": "linux",
+          "architecture": "s390x",
+          "variant": null,
+          "manifest_digest": "sha256:21647215957aae2078322568ae7b05c01d815dade0f6e23b804658a24c3829ad"
+        }
+      ],
+      "attestation_manifest_count": 8,
+      "oci_configs": [
+        {
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "manifest_digest": "sha256:9d9e487c1bd6413c52ccb3c02f46c8e37fa1e1d1a32a84519eb4e68d0ad1da30",
+          "manifest_digest_hash_verified": true,
+          "config_digest": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635",
+          "config_digest_hash_verified": true,
+          "config_created": "2026-11-18T21:32:50.659168288Z",
+          "verified_version_env": {
+            "PG_MAJOR": "16",
+            "PG_VERSION": "16.16"
+          },
+          "version": "16.16",
+          "config_url": "https://registry-1.docker.io/v2/library/postgres/blobs/sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+        },
+        {
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux",
+            "variant": "v8"
+          },
+          "manifest_digest": "sha256:ddc1c45d23db7f0702f5a2727e28f24cbb75746f625c8c5083a190e50cf01740",
+          "manifest_digest_hash_verified": true,
+          "config_digest": "sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f",
+          "config_digest_hash_verified": true,
+          "config_created": "2026-11-18T21:32:45.361642157Z",
+          "verified_version_env": {
+            "PG_MAJOR": "16",
+            "PG_VERSION": "16.16"
+          },
+          "version": "16.16",
+          "config_url": "https://registry-1.docker.io/v2/library/postgres/blobs/sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f"
+        }
+      ],
+      "version": "16.16",
+      "candidate_alias_digest_equal": true,
+      "candidate_tag_digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "candidate_reference": "docker.io/library/postgres:16.16-alpine3.24@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "homologated_for_application": false,
+      "production_change_authorized_or_executed": false,
+      "hub_tag_metadata": {
+        "tag_last_pushed": "2026-11-22T01:07:30.087235Z",
+        "last_updated": "2026-11-22T01:07:30.087235Z",
+        "index_digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+        "digest_matches_registry": true,
+        "basis": "Public Docker Hub tag API response retrieved during the same audit"
+      }
+    },
+    {
+      "repository": "docker.io/library/redis",
+      "requested_alias": "7.4-alpine",
+      "candidate_tag": "7.4.12-alpine3.22",
+      "previous_baseline_version": "7.4.0",
+      "checked_at_utc": "2026-12-02T15:20:17.753020+00:00",
+      "status": "verified_public_registry_metadata",
+      "sources": {
+        "hub_tag_api": "https://hub.docker.com/v2/repositories/library/redis/tags/7.4-alpine",
+        "registry_manifest": "https://registry-1.docker.io/v2/library/redis/manifests/7.4-alpine",
+        "official_image_page": "https://hub.docker.com/_/redis",
+        "hub_layers_page": "https://hub.docker.com/layers/library/redis/7-alpine/"
+      },
+      "scope": "Read-only public metadata; no pull layers, execution, DB migration, deployment or production changes",
+      "index_digest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "index_content_digest_header": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "index_media_type": "application/vnd.oci.image.index.v1+json",
+      "index_digest_hash_verified": true,
+      "platforms": [
+        {
+          "os": "linux",
+          "architecture": "amd64",
+          "variant": null,
+          "manifest_digest": "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm",
+          "variant": "v6",
+          "manifest_digest": "sha256:6e45ab2cde8c56025746b3b55e06a199f2f34707b3ff0c2eb1fbc8c5998610a3"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm",
+          "variant": "v7",
+          "manifest_digest": "sha256:973af33a5e053fb9df16599af28df0216cbea1641e2ee07f55f3ea778b490870"
+        },
+        {
+          "os": "linux",
+          "architecture": "arm64",
+          "variant": "v8",
+          "manifest_digest": "sha256:52d1ea8a654b10f06af3ecda4e9dbcd035c7868b5c49ee7975de917f81de13db"
+        },
+        {
+          "os": "linux",
+          "architecture": "386",
+          "variant": null,
+          "manifest_digest": "sha256:0db9cac1970df8aad76ee73ee9cf55f079d11c56f8a359dae37658d2c89a8213"
+        },
+        {
+          "os": "linux",
+          "architecture": "ppc64le",
+          "variant": null,
+          "manifest_digest": "sha256:a824e80743faea53b1ed0a84c66be30beb32755e645b4df7b68554bfe09edf96"
+        },
+        {
+          "os": "linux",
+          "architecture": "riscv64",
+          "variant": null,
+          "manifest_digest": "sha256:3f9eb842ad54eb030a7a35e50cb991f013866b9c04ea35748f165f1d8d9e25e3"
+        },
+        {
+          "os": "linux",
+          "architecture": "s390x",
+          "variant": null,
+          "manifest_digest": "sha256:15c5f8719b3a729b065820452c8bb1b4d515cbe6e359b3c8a3f4a62a42f72789"
+        }
+      ],
+      "attestation_manifest_count": 8,
+      "oci_configs": [
+        {
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "manifest_digest": "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446",
+          "manifest_digest_hash_verified": true,
+          "config_digest": "sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
+          "config_digest_hash_verified": true,
+          "config_created": "2026-11-09T20:09:32.419853068Z",
+          "verified_version_env": {
+            "REDIS_VERSION": "7.4.12"
+          },
+          "version": "7.4.12",
+          "config_url": "https://registry-1.docker.io/v2/library/redis/blobs/sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+        },
+        {
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux",
+            "variant": "v8"
+          },
+          "manifest_digest": "sha256:52d1ea8a654b10f06af3ecda4e9dbcd035c7868b5c49ee7975de917f81de13db",
+          "manifest_digest_hash_verified": true,
+          "config_digest": "sha256:eab78b9649d5ca8b91192621c91136c9c1465a81338fb686fbc02bac4dd851ae",
+          "config_digest_hash_verified": true,
+          "config_created": "2026-11-09T20:09:26.701357753Z",
+          "verified_version_env": {
+            "REDIS_VERSION": "7.4.12"
+          },
+          "version": "7.4.12",
+          "config_url": "https://registry-1.docker.io/v2/library/redis/blobs/sha256:eab78b9649d5ca8b91192621c91136c9c1465a81338fb686fbc02bac4dd851ae"
+        }
+      ],
+      "version": "7.4.12",
+      "candidate_alias_digest_equal": true,
+      "candidate_tag_digest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "candidate_reference": "docker.io/library/redis:7.4.12-alpine3.22@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "homologated_for_application": false,
+      "production_change_authorized_or_executed": false,
+      "hub_tag_metadata": {
+        "tag_last_pushed": "2026-11-12T00:05:07.757769Z",
+        "last_updated": "2026-11-12T00:05:07.757769Z",
+        "index_digest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+        "digest_matches_registry": true,
+        "basis": "Public Docker Hub tag API response retrieved during the same audit"
+      }
+    }
+  ],
+  "limitations": [
+    "Public metadata verification does not constitute database/application compatibility or security homologation.",
+    "No image layers were downloaded and no container was executed.",
+    "Major lines are preserved; Alpine base versions changed according to the explicit verified patch tags.",
+    "Multi-platform OCI index digests and architecture-specific manifest/config digests are separate identities.",
+    "No existing or production Compose configuration was modified."
+  ]
+}

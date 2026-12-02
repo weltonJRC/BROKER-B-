@@ -1,0 +1,74 @@
+# Motor isolado; sem sessões criadas ou pareadas. Não é o Broker adaptado.
+name: broker-b-engine-pilot
+services:
+  waha:
+    image: devlikeapro/waha:gows-2026.11.1@sha256:21fe3a3be3f500764ab7705609ad045e147845726423e896a90f7ba4ca179b76
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      WHATSAPP_DEFAULT_ENGINE: GOWS
+      WHATSAPP_API_PORT: '3000'
+      WAHA_API_KEY: ${WAHA_API_KEY_HASH:?configure-sha512-hash}
+      WAHA_DASHBOARD_ENABLED: 'false'
+      WHATSAPP_SWAGGER_ENABLED: 'false'
+      WAHA_APPS_ENABLED: 'false'
+      WHATSAPP_RESTART_ALL_SESSIONS: 'false'
+      WAHA_WORKER_RESTART_SESSIONS: 'false'
+      WHATSAPP_START_SESSION: ''
+      WAHA_LOCAL_STORE_BASE_DIR: /app/.sessions
+      WAHA_MEDIA_STORAGE: LOCAL
+      WHATSAPP_FILES_FOLDER: /app/.media
+      WHATSAPP_FILES_LIFETIME: '0'
+      WAHA_BASE_URL: http://waha:3000
+      WHATSAPP_DOWNLOAD_MEDIA: 'true'
+      WHATSAPP_FILES_MIMETYPES: ''
+      WAHA_API_DOWNLOAD_MEDIA: 'true'
+      WAHA_API_DOWNLOAD_MEDIA_MIMETYPES: ''
+      WAHA_EVENTS_DOWNLOAD_MEDIA: 'true'
+      WAHA_EVENTS_DOWNLOAD_MEDIA_MIMETYPES: ''
+      WAHA_LOG_FORMAT: JSON
+      WAHA_LOG_LEVEL: info
+      WAHA_PRINT_QR: 'false'
+      WAHA_DEBUG_MODE: 'false'
+      NODE_OPTIONS: ${WAHA_NODE_OPTIONS:---max-old-space-size=512 --network-family-autoselection-attempt-timeout=2000}
+      GOMEMLIMIT: ${WAHA_GOMEMLIMIT:-768MiB}
+      UV_THREADPOOL_SIZE: ${WAHA_UV_THREADPOOL_SIZE:-4}
+    expose:
+    - '3000'
+    volumes:
+    - waha_sessions:/app/.sessions
+    - waha_media:/app/.media
+    networks:
+    - backend
+    - egress
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3000/ping',{signal:AbortSignal.timeout(3000)}).then(async
+        r=>{if(!r.ok||(await r.json()).message!=='pong')process.exit(1)}).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    mem_limit: ${WAHA_MEMORY_LIMIT:-2g}
+    cpus: ${WAHA_CPU_LIMIT:-2}
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+networks:
+  backend:
+    internal: true
+  egress: {}
+volumes:
+  waha_sessions: {}
+  waha_media: {}

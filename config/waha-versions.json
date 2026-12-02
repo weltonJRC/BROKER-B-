@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-12-02",
+  "scope": "WAHA official upstream baseline; not a JRC patched production image",
+  "waha": {
+    "repository": "https://github.com/devlikeapro/waha",
+    "release_tag": "2026.11.1",
+    "commit_sha": "985aa2de9cadd2eb9320418b669da98ed69fba30",
+    "release_url": "https://github.com/devlikeapro/waha/releases/tag/2026.11.1",
+    "latest_release_observed_on": "2026-12-02",
+    "license": "Apache-2.0",
+    "gows_pin_source": "https://github.com/devlikeapro/waha/blob/985aa2de9cadd2eb9320418b669da98ed69fba30/waha.config.json"
+  },
+  "gows": {
+    "repository": "https://github.com/devlikeapro/gows-plus",
+    "release_tag": "v1.0.50",
+    "commit_sha": "b4ef66df58ab5454151b662d81c3f31174e22491",
+    "source_url": "https://github.com/devlikeapro/gows-plus/tree/b4ef66df58ab5454151b662d81c3f31174e22491",
+    "license": "Apache-2.0",
+    "go_module_version": "1.26.0",
+    "go_toolchain": "go1.26.10",
+    "docker_builder": "golang:1.26.10-bookworm",
+    "binary_acquisition": "WAHA Dockerfile downloads the published gows-plus binary",
+    "reproducibility_gap": "GOWS Dockerfile installs protoc plugins using @latest"
+  },
+  "whatsmeow_effective_dependency": {
+    "module": "go.mau.fi/whatsmeow",
+    "replacement_repository": "https://github.com/devlikeapro/whatsmeow",
+    "replacement_version": "v0.0.0-20261202034504-0ceff98a675e",
+    "commit_sha": "0ceff98a675edfe6ca39813cb8ad25c381f7b32f",
+    "pin_source": "https://github.com/devlikeapro/gows-plus/blob/b4ef66df58ab5454151b662d81c3f31174e22491/src/go.mod",
+    "commit_source": "https://github.com/devlikeapro/whatsmeow/commit/0ceff98a675edfe6ca39813cb8ad25c381f7b32f"
+  },
+  "images": [
+    {
+      "repository": "devlikeapro/waha",
+      "tag": "gows-2026.11.1",
+      "platform": "linux/amd64",
+      "oci_index_digest": "sha256:21fe3a3be3f500764ab7705609ad045e147845726423e896a90f7ba4ca179b76",
+      "executable_manifest_digest": "sha256:c1a5ec9829927917cac14cd368d1bd15aa935b33e78db251494b20dba3302c21",
+      "pinned_reference": "devlikeapro/waha:gows-2026.11.1@sha256:21fe3a3be3f500764ab7705609ad045e147845726423e896a90f7ba4ca179b76",
+      "pushed_at": "2026-12-02T07:16:46.11778Z",
+      "retrieved_at": "2026-12-02T15:09:22.446359+00:00",
+      "source_revision_label": "985aa2de9cadd2eb9320418b669da98ed69fba30",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.22.3",
+        "YARN_VERSION=1.22.22",
+        "PUPPETEER_SKIP_DOWNLOAD=True",
+        "NODE_OPTIONS=--max-old-space-size=16384 --network-family-autoselection-attempt-timeout=2000",
+        "WHATSAPP_DEFAULT_ENGINE=GOWS",
+        "WAHA_GOWS_PATH=/app/gows",
+        "WAHA_GOWS_SOCKET=/tmp/gows.sock",
+        "CHOKIDAR_USEPOLLING=1",
+        "CHOKIDAR_INTERVAL=5000",
+        "WAHA_ZIPPER=ZIPUNZIP",
+        "GODEBUG=netdns=cgo"
+      ],
+      "registry_url": "https://registry-1.docker.io/v2/devlikeapro/waha/manifests/gows-2026.11.1",
+      "docker_hub_api_url": "https://hub.docker.com/v2/repositories/devlikeapro/waha/tags/gows-2026.11.1/",
+      "local_evidence": [
+        "docker-evidence/gows-2026.11.1-registry.json",
+        "docker-evidence/gows-2026.11.1.json"
+      ],
+      "verification": {
+        "registry_digest_matches_manifest_bytes": true,
+        "hub_digest_matches_registry": true,
+        "config_revision_matches_source": true,
+        "all_layers_pulled": false,
+        "container_started": false,
+        "reproducible_build_verified": false
+      }
+    },
+    {
+      "repository": "devlikeapro/waha",
+      "tag": "gows-arm-2026.11.1",
+      "platform": "linux/arm64",
+      "oci_index_digest": "sha256:748ea1b7d5d58fda52f1041a6e69c9d84fd8d491fdef055086b25b683e4df720",
+      "executable_manifest_digest": "sha256:b29474ab937c09ac07089724336a85f58a14c2bb6177fc2c9031fab2c69ec347",
+      "pinned_reference": "devlikeapro/waha:gows-arm-2026.11.1@sha256:748ea1b7d5d58fda52f1041a6e69c9d84fd8d491fdef055086b25b683e4df720",
+      "pushed_at": "2026-12-02T07:17:10.501137Z",
+      "retrieved_at": "2026-12-02T15:09:22.450251+00:00",
+      "source_revision_label": "985aa2de9cadd2eb9320418b669da98ed69fba30",
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.22.3",
+        "YARN_VERSION=1.22.22",
+        "PUPPETEER_SKIP_DOWNLOAD=True",
+        "NODE_OPTIONS=--max-old-space-size=16384 --network-family-autoselection-attempt-timeout=2000",
+        "WHATSAPP_DEFAULT_ENGINE=GOWS",
+        "WAHA_GOWS_PATH=/app/gows",
+        "WAHA_GOWS_SOCKET=/tmp/gows.sock",
+        "CHOKIDAR_USEPOLLING=1",
+        "CHOKIDAR_INTERVAL=5000",
+        "WAHA_ZIPPER=ZIPUNZIP",
+        "GODEBUG=netdns=cgo"
+      ],
+      "registry_url": "https://registry-1.docker.io/v2/devlikeapro/waha/manifests/gows-arm-2026.11.1",
+      "docker_hub_api_url": "https://hub.docker.com/v2/repositories/devlikeapro/waha/tags/gows-arm-2026.11.1/",
+      "local_evidence": [
+        "docker-evidence/gows-arm-2026.11.1-registry.json",
+        "docker-evidence/gows-arm-2026.11.1.json"
+      ],
+      "verification": {
+        "registry_digest_matches_manifest_bytes": true,
+        "hub_digest_matches_registry": true,
+        "config_revision_matches_source": true,
+        "all_layers_pulled": false,
+        "container_started": false,
+        "reproducible_build_verified": false
+      }
+    }
+  ],
+  "production_durability": {
+    "stock_webhook_durable": false,
+    "stock_grpc_replay_cursor": false,
+    "jrc_patch_required": true,
+    "jrc_patch_implemented": false,
+    "target_journal_database": "dedicated PostgreSQL",
+    "production_image_digest": null,
+    "note": "Do not deploy the official image as if it contained the proposed origin journal patch."
+  }
+}

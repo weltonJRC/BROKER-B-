@@ -1,0 +1,18 @@
+service,profile,networks,port_exposure,entrypoint,image,memory_limit,cpus
+web,default,"backend,dokploy-network",8080,image default,${BROKER_B_WEB_IMAGE:?build-and-validate-new-image},256m,0.5
+api,default,"backend,egress",3000,image default,${BROKER_B_API_IMAGE:?build-and-validate-new-image},1g,1
+worker,default,"backend,egress",,"['node', 'apps/api/dist/commands/messaging-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},768m,1
+live-mirror-worker,live-mirror-canary,,,image default,,,
+automation-worker,default,"backend,egress",,"['node', 'apps/api/dist/commands/automation-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},512m,0.75
+automation-io-worker,default,"backend,egress,sandbox",,"['node', 'apps/api/dist/commands/automation-io-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},512m,0.75
+partner-events-worker,partner-api,"backend,egress",,"['node', 'apps/api/dist/commands/partner-events-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},256m,0.25
+scheduler-worker,default,"backend,egress",,"['node', 'apps/api/dist/commands/scheduler-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},256m,0.25
+history-import-worker,,"backend,egress",,"['node', 'apps/api/dist/commands/history-import-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},256m,0.25
+lifecycle-worker,default,"backend,egress",,"['node', 'apps/api/dist/commands/lifecycle-worker.js', '--watch']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},256m,0.25
+automation-sandbox,default,sandbox,8080,"['node', '--max-old-space-size=128', 'apps/api/dist/commands/automation-sandbox.js']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},160m,0.5
+migrate,maintenance,backend,,"['node', 'infra/app/provision.mjs']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},,
+postgres,default,backend,,image default,${POSTGRES_IMAGE:?pin-supported-16-patch-by-digest},2g,2
+redis,default,backend,,image default,${REDIS_IMAGE:?pin-supported-7.4-patch-by-digest},512m,0.5
+waha,default,"backend,egress",3000,image default,${BROKER_B_WAHA_IMAGE:?custom-image-with-verified-origin-journal},${WAHA_MEMORY_LIMIT:-2g},${WAHA_CPU_LIMIT:-2}
+origin-postgres,default,backend,,image default,${POSTGRES_IMAGE:?pin-supported-16-patch-by-digest},${ORIGIN_PG_MEMORY_LIMIT:-1g},${ORIGIN_PG_CPU_LIMIT:-1}
+engine-register,maintenance,backend,,"['node', 'apps/api/dist/commands/waha-fleet-register.js']",${BROKER_B_API_IMAGE:?build-and-validate-new-image},,

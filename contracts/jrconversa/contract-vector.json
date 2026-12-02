@@ -1,0 +1,169 @@
+{
+  "purpose": "Synthetic pinned contract vector for Broker B implementation; not sent to any service",
+  "baselines": {
+    "broker": "ClaudioHideki/BrokerJRCIA@029818594b846ed0314d54c79d38239ddf5ec65a",
+    "jrconversa": "ClaudioHideki/jrc-conversas-lab2@45baa3db07587081907140dceaa2cfb63cfecfb9"
+  },
+  "live_ingress": {
+    "base_path": "/api/v1/accounts/101/jrc_broker/inboxes/102/live-ingress/v1",
+    "authentication_header_name": "api_access_token",
+    "capability_request": {
+      "method": "POST",
+      "path_suffix": "/capability",
+      "json": {
+        "protocol": "jrc-live-ingress/1",
+        "organization_id": "11111111-1111-4111-8111-111111111111",
+        "integration_id": "22222222-2222-4222-8222-222222222222",
+        "instance_id": "33333333-3333-4333-8333-333333333333",
+        "destination_revision": 1
+      }
+    },
+    "capability_response": {
+      "protocol": "jrc-live-ingress/1",
+      "organization_id": "11111111-1111-4111-8111-111111111111",
+      "integration_id": "22222222-2222-4222-8222-222222222222",
+      "instance_id": "33333333-3333-4333-8333-333333333333",
+      "destination_revision": 1,
+      "account_id": 101,
+      "inbox_id": 102,
+      "supports_text": true,
+      "supports_media": true,
+      "supports_occurred_at": true,
+      "max_media_bytes": 16777216
+    },
+    "persist_request": {
+      "method": "POST",
+      "path_suffix": "/messages",
+      "content_type": "application/json",
+      "json": {
+        "protocol": "jrc-live-ingress/1",
+        "organization_id": "11111111-1111-4111-8111-111111111111",
+        "integration_id": "22222222-2222-4222-8222-222222222222",
+        "instance_id": "33333333-3333-4333-8333-333333333333",
+        "destination_revision": 1,
+        "broker_message_id": "44444444-4444-4444-8444-444444444444",
+        "conversation_id": 201,
+        "message_type": "incoming",
+        "message_origin": "LIVE",
+        "content": "Teste sintético Broker B",
+        "media": null,
+        "occurred_at": 1788000000,
+        "request_hash": "6c3565572e7ea0f62a49401a3918e937a752313f647397b2376856501661c81a"
+      }
+    },
+    "persisted_receipt": {
+      "protocol": "jrc-live-ingress/1",
+      "organization_id": "11111111-1111-4111-8111-111111111111",
+      "integration_id": "22222222-2222-4222-8222-222222222222",
+      "instance_id": "33333333-3333-4333-8333-333333333333",
+      "destination_revision": 1,
+      "account_id": 101,
+      "inbox_id": 102,
+      "broker_message_id": "44444444-4444-4444-8444-444444444444",
+      "conversation_id": 201,
+      "receipt_id": "55555555-5555-4555-8555-555555555555",
+      "request_hash": "6c3565572e7ea0f62a49401a3918e937a752313f647397b2376856501661c81a",
+      "state": "PERSISTED",
+      "message_id": 301
+    },
+    "receipt_lookup_request": {
+      "method": "POST",
+      "path_suffix": "/receipts/44444444-4444-4444-8444-444444444444",
+      "json": {
+        "protocol": "jrc-live-ingress/1",
+        "organization_id": "11111111-1111-4111-8111-111111111111",
+        "integration_id": "22222222-2222-4222-8222-222222222222",
+        "instance_id": "33333333-3333-4333-8333-333333333333",
+        "destination_revision": 1,
+        "request_hash": "6c3565572e7ea0f62a49401a3918e937a752313f647397b2376856501661c81a"
+      }
+    },
+    "canonical_utf8_without_request_hash": "{\"broker_message_id\":\"44444444-4444-4444-8444-444444444444\",\"content\":\"Teste sintético Broker B\",\"conversation_id\":201,\"destination_revision\":1,\"instance_id\":\"33333333-3333-4333-8333-333333333333\",\"integration_id\":\"22222222-2222-4222-8222-222222222222\",\"media\":null,\"message_origin\":\"LIVE\",\"message_type\":\"incoming\",\"occurred_at\":1788000000,\"organization_id\":\"11111111-1111-4111-8111-111111111111\",\"protocol\":\"jrc-live-ingress/1\"}",
+    "sha256": "6c3565572e7ea0f62a49401a3918e937a752313f647397b2376856501661c81a",
+    "bounds": {
+      "text_utf8_bytes": 65536,
+      "media_bytes": 16777216,
+      "pending_media_bytes_per_account": 67108864,
+      "json_wire_bytes": 524288,
+      "multipart_wire_bytes": 17301504
+    },
+    "media_descriptor_fields": [
+      "filename",
+      "mime_type",
+      "byte_size",
+      "sha256"
+    ],
+    "multipart_fields": [
+      "envelope",
+      "file"
+    ],
+    "negative_cases": [
+      {
+        "mutation": "request_hash changed only",
+        "expect_http": 409
+      },
+      {
+        "mutation": "same broker_message_id with changed content and recalculated request_hash after persisted receipt",
+        "expect_http": 409
+      },
+      {
+        "mutation": "destination_revision is stale",
+        "expect_http": 409
+      },
+      {
+        "mutation": "api_access_token belongs to ordinary agent",
+        "expect_http": 403
+      },
+      {
+        "mutation": "EXTERNAL_OBSERVED with message_type incoming",
+        "expect_http": 409
+      },
+      {
+        "mutation": "unknown JSON key",
+        "expect_http": 409
+      },
+      {
+        "mutation": "missing receipt in valid current scope",
+        "expect_http": 404
+      }
+    ]
+  },
+  "outbound_provider_receipt": {
+    "method": "PATCH",
+    "path": "/api/v1/accounts/101/conversations/201/messages/302",
+    "authentication_header_name": "api_access_token",
+    "json": {
+      "status": "delivered",
+      "broker_delivery": {
+        "version": 1,
+        "canonical_message_id": "66666666-6666-4666-8666-666666666666",
+        "provider_message_id": "synthetic-provider-message-001",
+        "state": "DELIVERED"
+      }
+    },
+    "precondition": "message 302 must have current durable outbound obligation and matching binding; source is synthetic only"
+  },
+  "onboarding": {
+    "method": "POST",
+    "path": "/v1/integrations/chatwoot/control/onboarding",
+    "authentication_header_names": [
+      "X-JRC-API-Key",
+      "X-JRC-External-Actor"
+    ],
+    "idempotency_header_name": "Idempotency-Key",
+    "synthetic_idempotency_key": "broker-b-pilot:operation-001",
+    "json": {
+      "name": "Piloto Broker B",
+      "source": {
+        "kind": "NEW",
+        "instanceName": "broker-b-piloto",
+        "providerAccountId": "77777777-7777-4777-8777-777777777777"
+      },
+      "agentIds": [
+        101
+      ],
+      "replaceExistingWebhook": false,
+      "humanAttendance": true
+    }
+  }
+}

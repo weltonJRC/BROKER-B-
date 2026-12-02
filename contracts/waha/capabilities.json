@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-12-02",
+  "waha_commit_sha": "985aa2de9cadd2eb9320418b669da98ed69fba30",
+  "gows_commit_sha": "b4ef66df58ab5454151b662d81c3f31174e22491",
+  "status_legend": {
+    "I": "implemented in audited code, no operational test",
+    "L": "implementation with restrictions",
+    "N": "not implemented in GOWS or route absent",
+    "A": "WAHA administration independent of engine"
+  },
+  "capabilities": [
+    {
+      "category": "Sessões",
+      "routes_summary": "GET/POST /api/sessions; GET/PUT/DELETE /api/sessions/{session}; POST .../start, stop, restart, logout; GET .../me",
+      "source_support_status": "I",
+      "limits_and_contract": "Atualização é PUT. DELETE para e desloga. Sessão já autenticada não pode ser copiada de Evolution/Baileys como se fosse compatível.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Pareamento",
+      "routes_summary": "GET /api/{session}/auth/qr; POST .../request-code; GET .../passkey/challenge; POST .../passkey; GET .../passkey/confirmation; POST .../passkey/confirm",
+      "source_support_status": "I/L",
+      "limits_and_contract": "QR, código e fluxos passkey são contratos diferentes. Passkey depende da origem web.whatsapp.com no cliente WebAuthn. Não tratar todo estado fora WORKING como “offline”.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Texto",
+      "routes_summary": "POST /api/sendText; GET /api/{session}/new-message-id",
+      "source_support_status": "I",
+      "limits_and_contract": "session, chatId, text, id opcional, mentions, reply_to, linkPreview, linkPreviewHighQuality. Resposta GOWS mínima {id,_data}.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Mídia imagem/documento",
+      "routes_summary": "POST /api/sendImage; /api/sendFile",
+      "source_support_status": "I/L",
+      "limits_and_contract": "file.url OU file.data base64, mimetype e filename; caption, reply_to, mentions. id encaminhado internamente, não declarado nesses DTOs. Não marcar suporte a id de mídia homologado sem fixture real.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Voz/vídeo/sticker",
+      "routes_summary": "POST /api/sendVoice; /api/sendVideo; /api/sendSticker; POST /api/{session}/media/convert/voice ou video",
+      "source_support_status": "I/L",
+      "limits_and_contract": "convert usa ffmpeg para voz/vídeo; video.asNote produz nota redonda. Sticker deve ser WebP; não há conversão PNG/JPEG nessa rota.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Resposta/encaminhamento",
+      "routes_summary": "POST /api/reply; /api/forwardMessage; reply_to nos envios",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Reply aceita ID completo ou bruto no GOWS. Forward é implementado na tag apesar da tabela de documentação atrasada; depende da mensagem no store. Poll e tipos sem suporte de forward são recusados.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Reação",
+      "routes_summary": "PUT /api/reaction",
+      "source_support_status": "I",
+      "limits_and_contract": "session, messageId, reaction; vazio remove reação. Eventos em message.reaction, não como texto normal.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Editar/excluir mensagem",
+      "routes_summary": "PUT/DELETE /api/{session}/chats/{chatId}/messages/{messageId}",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Direitos/janelas do WhatsApp se aplicam. Excluir mensagem é distinto de apagar todo histórico.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Marcar lida/tocada",
+      "routes_summary": "POST /api/sendSeen; POST /api/{session}/chats/{chatId}/messages/read",
+      "source_support_status": "I/L",
+      "limits_and_contract": "messageIds, type read ou played. played novo em 2026.11.1 requer IDs; preservar participante de grupo. Não inferir leitura de entrega.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Poll",
+      "routes_summary": "POST /api/sendPoll; /api/sendPollVote",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Poll tem 2–12 opções, nome até 255 e opções até 100 caracteres, opções únicas. Votos exigem secrets/store; channel poll pode requerer pollServerId.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Localização/vCard",
+      "routes_summary": "POST /api/sendLocation; /api/sendContactVcard",
+      "source_support_status": "I",
+      "limits_and_contract": "Localização estática latitude, longitude, title; contatos estruturados ou vCard. Não prometer live location por essa rota.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Listas/botões",
+      "routes_summary": "POST /api/sendList; /api/sendButtons; /api/send/buttons/reply",
+      "source_support_status": "L/N",
+      "limits_and_contract": "Lista implementada apenas em DM; grupos, broadcast e canais recusados. sendButtons herda NotImplemented; sendButtonsReply lança NotImplemented antes do código residual. Fallback de produto: texto ou poll.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Preview link",
+      "routes_summary": "POST /api/send/link-custom-preview; linkPreview em sendText",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Preview customizado precisa text contendo preview.url; timeout do fetch configurável no Go. Rota legada sendLinkPreview não deve ser contrato novo.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Chats/histórico",
+      "routes_summary": "GET /api/{session}/chats; .../overview; POST .../overview; GET .../{chatId}/picture; .../{chatId}/messages; .../{chatId}/messages/{messageId}; POST .../{chatId}/unread",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Consulta do store GOWS; chatId=all funciona. Paginação offset/limit, merge PN/LID padrão true. Histórico não é journal de eventos e pode ser incompleto.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Operações de chat indisponíveis",
+      "routes_summary": "DELETE .../chats/{chatId}; DELETE .../{chatId}/messages; POST .../{chatId}/archive, unarchive; POST .../messages/{messageId}/pin, unpin; PUT /api/star",
+      "source_support_status": "N",
+      "limits_and_contract": "Métodos base lançam NotImplemented e não são sobrescritos no GOWS. O Broker/JR pode ter estado próprio de arquivamento, mas não deve apresentá-lo como ação WhatsApp executada.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Contatos/LID",
+      "routes_summary": "GET /api/contacts, /all, /check-exists, /profile-picture; GET/PUT /api/{session}/contacts/{id}; GET /api/{session}/lids, /count, /{lid}, /pn/{phoneNumber}",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Contato básico pode existir no resultado sem conta WhatsApp: check-exists é outra operação. PUT altera agenda do telefone; depende de sync. LID sem PN continua entidade válida.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Sobre/bloqueio contato",
+      "routes_summary": "GET /api/contacts/about; POST /api/contacts/block, unblock",
+      "source_support_status": "N",
+      "limits_and_contract": "Sem implementação GOWS na tag. Não marcar disponíveis apenas porque o controller genérico existe.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Grupos",
+      "routes_summary": "POST/GET /api/{session}/groups; GET .../count, .../{id}, .../join-info; POST .../join, .../refresh, .../{id}/leave",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Create/join/list/get/refresh/leave implementados; DELETE .../groups/{id} lança NotImplemented.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Configuração grupos",
+      "routes_summary": "PUT .../{id}/subject, description, picture; DELETE .../{id}/picture; GET/PUT .../settings/security/info-admin-only, messages-admin-only, member-add-mode, member-share-history-mode, membership-approval",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Necessita direitos efetivos no grupo. Remover foto não equivale a excluir grupo.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Participantes grupos",
+      "routes_summary": "GET .../{id}/participants, /participants/v2, /participants/join-requests; POST .../participants/add, remove; .../admin/promote, demote; .../participants/join-requests/approve, reject",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Conservar resultado por participante; sucesso HTTP não implica sucesso de todos. Usar v2 para identidades/PN quando disponíveis.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Tags/invite grupos",
+      "routes_summary": "GET .../{id}/participants/v2/tags, /tags/my, /tags/{participantId}; PUT .../tags/my; GET .../{id}/invite-code; POST .../invite-code/revoke",
+      "source_support_status": "I/L",
+      "limits_and_contract": "GOWS implementa tags de membro, inclusive group.v2.participants.tag. Link de convite é credencial de acesso e não deve aparecer em log comum.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Status/story",
+      "routes_summary": "POST /api/{session}/status/text, image, voice, video, delete; GET .../status/new-message-id",
+      "source_support_status": "I/L",
+      "limits_and_contract": "status@broadcast; audiência e IDs de lotes têm regras próprias. Recebimento por message/message.any; group status tem isGroupStatus. Não entregar stories como conversas comuns por acidente.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Canais",
+      "routes_summary": "GET/POST /api/{session}/channels; GET .../{id}, .../{id}/messages/preview; POST .../{id}/follow, unfollow, mute, unmute; POST .../search/by-view, by-text; GET .../search/views, countries, categories",
+      "source_support_status": "I/L",
+      "limits_and_contract": "@newsletter é identidade própria. Preview pode ter server_id; não misturar com DM/grupo. DELETE .../channels/{id} não é implementado GOWS.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Labels",
+      "routes_summary": "GET/POST /api/{session}/labels; PUT/DELETE .../{labelId}; GET/PUT .../chats/{chatId}; GET .../{labelId}/chats",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Labels WhatsApp e tags JRConversa são entidades distintas; sincronização precisa mapeamento explícito. Eventos upsert/deleted/chat.added/chat.deleted suportados.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Presença",
+      "routes_summary": "POST/GET /api/{session}/presence; GET .../{chatId}; POST .../{chatId}/subscribe; POST /api/startTyping, stopTyping",
+      "source_support_status": "I/L",
+      "limits_and_contract": "offline, online, typing, recording, paused; estado transitório/cache. Não utilizar como indicador de saúde durável.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Chamadas",
+      "routes_summary": "POST /api/{session}/calls/reject; call.received, call.accepted, call.rejected",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Observação/rejeição de chamada. Não há rota de realizar/atender voz/vídeo nem transporte de áudio de chamada nessa API.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Mensagens de evento",
+      "routes_summary": "POST /api/{session}/events; event.response, event.response.failed",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Envio de compromisso/evento e resposta. Cancelamento tem método que lança erro e rota comentada: indisponível.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Perfil próprio",
+      "routes_summary": "GET /api/{session}/profile; PUT .../name, status, picture; DELETE .../picture",
+      "source_support_status": "I",
+      "limits_and_contract": "Nome, about/status textual e avatar. Diferente de status/story e de perfil de contato.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Proxy",
+      "routes_summary": "config.proxy; POST /api/proxy/info e /probe/connect,http,exit-ip,websocket; POST /api/sessions/{session}/proxy/... mesmas operações",
+      "source_support_status": "A/I",
+      "limits_and_contract": "HTTP/HTTPS/SOCKS5 na tag; proxy por sessão ou env. Diagnóstico tem URLs arbitrárias: operação administrativa com egress autorizado, nunca passthrough de tenant irrestrito.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Quotas/restrições",
+      "routes_summary": "GET /api/sessions/{session}/capping e /timelock; me.messageCapping, me.reachoutTimelock",
+      "source_support_status": "I/L",
+      "limits_and_contract": "Sessão pode continuar WORKING e sofrer 463/475 ao falar com novos contatos. Separar conectado de permitido enviar.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Chaves/API",
+      "routes_summary": "GET/POST /api/keys; PUT/DELETE /api/keys/{id}; POST /api/keys/media, /control",
+      "source_support_status": "A",
+      "limits_and_contract": "Chaves admin e por sessão/actions. Admin não deve chegar ao frontend de tenant. Revogação/rotação devem ser ações auditadas.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Observabilidade/servidor",
+      "routes_summary": "GET /ping, /health, /api/server/version, /api/server/environment, /api/server/status; /metrics configurável; POST /api/server/stop",
+      "source_support_status": "A",
+      "limits_and_contract": "health é superficial; stop/debug/environment somente operação de infraestrutura. Versão deve ser confrontada com digest/revisão.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Screenshots",
+      "routes_summary": "GET /api/screenshot",
+      "source_support_status": "L",
+      "limits_and_contract": "GOWS fornece QR durante SCAN_QR_CODE, mas não screenshot de navegador quando WORKING.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Webhook/WebSocket",
+      "routes_summary": "config.webhooks e /ws",
+      "source_support_status": "I/L",
+      "limits_and_contract": "WebSocket ao vivo não adiciona replay durável. Escolher caminho primário de ingestão; não consumir ambos como fluxos independentes sem dedup.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    },
+    {
+      "category": "Apps WAHA",
+      "routes_summary": "app SDK, Chatwoot, normalização de números, reject calls, MCP",
+      "source_support_status": "A/L",
+      "limits_and_contract": "São integrações separadas. Para Broker/JRConversa, desabilitar app Chatwoot e manter uma única autoridade de envio. Apps com filas podem requerer Redis, mas Redis de apps não torna os webhooks genéricos duráveis.",
+      "operationally_homologated": false,
+      "broker_exposed": null,
+      "jrconversa_supported": null
+    }
+  ],
+  "note": "Use per-operation feature gates and executable tests. Neither route existence nor category I authorizes every operation without reading the stated limits."
+}

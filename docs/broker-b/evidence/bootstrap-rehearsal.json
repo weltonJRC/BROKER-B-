@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "mode": "offline temporary merge/index rehearsal, no merge commit or push",
+  "source_commit": "029818594b846ed0314d54c79d38239ddf5ec65a",
+  "baseline_tracked_entries": 2405,
+  "preserved_baseline_entries_excluding_documentation_conflicts": 2392,
+  "changed_runtime_entries": [],
+  "known_documentation_conflicts": [
+    ".gitignore",
+    "AGENTS.md",
+    "INIT.md",
+    "README.md",
+    "ROADMAP.md",
+    "TASKS.md",
+    "docs/adr/0000-template.md",
+    "docs/adr/README.md",
+    "docs/architecture/data-model.md",
+    "docs/architecture/system-overview.md",
+    "docs/domain/business-rules.md",
+    "docs/domain/glossary.md",
+    "docs/domain/personas.md"
+  ],
+  "unresolved_conflicts": 0,
+  "merge_parent_is_audited_sha": true,
+  "fixture_source_shallow": true,
+  "full_history_download_tested": false,
+  "rehearsal_fetch_used_update_shallow": true,
+  "application_tests_executed": false,
+  "production_access": false
+}

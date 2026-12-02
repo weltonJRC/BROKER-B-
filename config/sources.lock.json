@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "review": "R01",
+  "review_date": "2026-12-02",
+  "timezone": "America/Sao_Paulo",
+  "destination": {
+    "repository": "https://github.com/weltonJRC/BROKER-B-",
+    "initial_state": "empty",
+    "purpose": "Codex implementation handoff"
+  },
+  "broker": {
+    "repository": "https://github.com/ClaudioHideki/BrokerJRCIA",
+    "ref": "main",
+    "commit": "029818594b846ed0314d54c79d38239ddf5ec65a",
+    "node": "24.19.0",
+    "local_validation_node": "24.22.3",
+    "ci_run": "https://github.com/ClaudioHideki/BrokerJRCIA/actions/runs/46671236870",
+    "ci_conclusion": "success"
+  },
+  "jrconversa": {
+    "repository": "https://github.com/ClaudioHideki/jrc-conversas-lab2",
+    "ref": "main",
+    "commit": "45baa3db07587081907140dceaa2cfb63cfecfb9",
+    "runtime_verified": false,
+    "build_run": "https://github.com/ClaudioHideki/jrc-conversas-lab2/actions/runs/46898228182",
+    "build_conclusion": "success",
+    "coordination_ci_conclusion": "failure"
+  },
+  "waha": {
+    "repository": "https://github.com/devlikeapro/waha",
+    "tag": "2026.11.1",
+    "commit": "985aa2de9cadd2eb9320418b669da98ed69fba30",
+    "release": "https://github.com/devlikeapro/waha/releases/tag/2026.11.1",
+    "engine": "GOWS",
+    "runtime_verified": false
+  },
+  "gows": {
+    "repository": "https://github.com/devlikeapro/gows-plus",
+    "tag": "v1.0.50",
+    "commit": "b4ef66df58ab5454151b662d81c3f31174e22491"
+  },
+  "images": {
+    "linux_amd64": {
+      "reference": "devlikeapro/waha:gows-2026.11.1@sha256:21fe3a3be3f500764ab7705609ad045e147845726423e896a90f7ba4ca179b76",
+      "manifest_digest": "sha256:c1a5ec9829927917cac14cd368d1bd15aa935b33e78db251494b20dba3302c21"
+    },
+    "linux_arm64": {
+      "reference": "devlikeapro/waha:gows-arm-2026.11.1@sha256:748ea1b7d5d58fda52f1041a6e69c9d84fd8d491fdef055086b25b683e4df720",
+      "manifest_digest": "sha256:b29474ab937c09ac07089724336a85f58a14c2bb6177fc2c9031fab2c69ec347"
+    }
+  },
+  "state": {
+    "adapter_implemented": false,
+    "custom_image_built": false,
+    "deployed": false,
+    "real_pairing_validated": false,
+    "real_delivery_validated": false
+  },
+  "infra_candidates": {
+    "postgres": {
+      "version": "16.16",
+      "reference": "docker.io/library/postgres:16.16-alpine3.24@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "homologated_for_application": false
+    },
+    "redis": {
+      "version": "7.4.12",
+      "reference": "docker.io/library/redis:7.4.12-alpine3.22@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "homologated_for_application": false
+    }
+  },
+  "whatsmeow": {
+    "repository": "https://github.com/devlikeapro/whatsmeow",
+    "commit": "0ceff98a675edfe6ca39813cb8ad25c381f7b32f",
+    "module_version": "v0.0.0-20261202034504-0ceff98a675e",
+    "selection": "effective go.mod replace, not nominal require"
+  }
+}

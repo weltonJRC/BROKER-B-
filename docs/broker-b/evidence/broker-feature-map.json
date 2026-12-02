@@ -1,0 +1,3200 @@
+{
+  "sourceRepository": "ClaudioHideki/BrokerJRCIA",
+  "sourceCommit": "029818594b846ed0314d54c79d38239ddf5ec65a",
+  "targetRepository": "weltonJRC/BROKER-B-",
+  "auditMode": "READ_ONLY",
+  "scope": "static source evidence and proposed preservation gates; no implementation or live proof",
+  "moduleCount": 31,
+  "modules": [
+    {
+      "module": "api-keys",
+      "baselineFeatures": "Tenant API keys, scopes, revocation and hash authentication",
+      "preserve": "Keep issuance, secret handling, quotas and existing scopes",
+      "providerWorkProposed": "Allow WAHA-backed resources through existing scoped authorization; do not expose engine API key",
+      "acceptanceProposed": "Same key may act only in its organization; revoked key denied before dispatch and at authoritative commit",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/api-keys/repository.ts",
+        "apps/api/src/modules/api-keys/service.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "attendance",
+      "baselineFeatures": "Conversation ownership, HUMAN/BOT, local directory, handoff and resume with cycle/revision guards",
+      "preserve": "Keep control-plane transitions and persisted intent/ownership",
+      "providerWorkProposed": "Feed normalized WAHA identity/events into existing conversation authority",
+      "acceptanceProposed": "WAHA ingress and human reply honor current owner; concurrent transfer/resume cannot duplicate response or cross inbox/tenant",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/attendance/control-service.ts",
+        "apps/api/src/modules/attendance/conversation-cycle-fence.ts",
+        "apps/api/src/modules/attendance/destination-adapter.ts",
+        "apps/api/src/modules/attendance/diagnostics.ts",
+        "apps/api/src/modules/attendance/event-router.ts",
+        "apps/api/src/modules/attendance/handoff-binding.ts",
+        "apps/api/src/modules/attendance/handoff-expected-control.ts",
+        "apps/api/src/modules/attendance/handoff-readiness.ts",
+        "apps/api/src/modules/attendance/handoff-repository.ts",
+        "apps/api/src/modules/attendance/handoff-service.ts",
+        "apps/api/src/modules/attendance/handoff-types.ts",
+        "apps/api/src/modules/attendance/local-catalog.ts",
+        "apps/api/src/modules/attendance/local-directory-service.ts",
+        "apps/api/src/modules/attendance/local-directory.ts",
+        "apps/api/src/modules/attendance/local-handoff.ts",
+        "apps/api/src/modules/attendance/manual-takeover.ts",
+        "apps/api/src/modules/attendance/nico-takeover-fence.ts",
+        "apps/api/src/modules/attendance/ownership-service.ts",
+        "apps/api/src/modules/attendance/repository.ts",
+        "apps/api/src/modules/attendance/resolved-cycle.ts",
+        "apps/api/src/modules/attendance/resume-expected-control.ts",
+        "apps/api/src/modules/attendance/resume-policy.ts",
+        "apps/api/src/modules/attendance/resume-repository.ts",
+        "apps/api/src/modules/attendance/resume-service.ts",
+        "apps/api/src/modules/attendance/resume-worker.ts",
+        "apps/api/src/modules/attendance/runtime-authority.ts",
+        "apps/api/src/modules/attendance/transition.ts",
+        "apps/api/src/modules/attendance/types.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "audit",
+      "baselineFeatures": "Audit trail for domain and administrative changes",
+      "preserve": "Keep attribution, correlation, tenant boundaries and redaction",
+      "providerWorkProposed": "Add truthful provider kind for new events where applicable",
+      "acceptanceProposed": "New provider actions visible to authorized auditor with no auth/session/media secrets",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/audit/audit.ts",
+        "apps/api/src/modules/audit/events.ts",
+        "apps/api/src/modules/audit/security-audit.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "auth",
+      "baselineFeatures": "Console and user authentication, refresh/revocation and identity controls",
+      "preserve": "Keep existing login/reset/session/CSRF/rate-limit semantics",
+      "providerWorkProposed": "No engine credential or WAHA login exposed to customer authentication",
+      "acceptanceProposed": "Authentication/refresh/revocation regression plus suspended organization access tests",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/auth/browser-session.ts",
+        "apps/api/src/modules/auth/delay.ts",
+        "apps/api/src/modules/auth/login.ts",
+        "apps/api/src/modules/auth/logout.ts",
+        "apps/api/src/modules/auth/rate-limit/keys.ts",
+        "apps/api/src/modules/auth/rate-limit/memory-store.ts",
+        "apps/api/src/modules/auth/rate-limit/redis-store.ts",
+        "apps/api/src/modules/auth/rate-limit/store.ts",
+        "apps/api/src/modules/auth/refresh.ts",
+        "apps/api/src/modules/auth/repository.ts",
+        "apps/api/src/modules/auth/select-organization.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "automation-integrations",
+      "baselineFeatures": "AI/HTTP/SQL, credential vault/tester, sandbox, packages, Typebot/JRC importers and webhooks",
+      "preserve": "Keep graph/import compatibility, origin policies, budgets and credential redaction",
+      "providerWorkProposed": "Make QR capabilities available to resulting effects without coupling importers to Evolution envelope",
+      "acceptanceProposed": "Import/publish/execute representative Typebot/JRC package; HTTP/SQL/AI restrictions unchanged; effects produce one authorized WAHA send",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/automation-integrations/ai.ts",
+        "apps/api/src/modules/automation-integrations/credential-tester.ts",
+        "apps/api/src/modules/automation-integrations/credentials.ts",
+        "apps/api/src/modules/automation-integrations/data-nodes.ts",
+        "apps/api/src/modules/automation-integrations/importer.ts",
+        "apps/api/src/modules/automation-integrations/jrc-flow-converter.ts",
+        "apps/api/src/modules/automation-integrations/package-service.ts",
+        "apps/api/src/modules/automation-integrations/package-store.ts",
+        "apps/api/src/modules/automation-integrations/portable-package.ts",
+        "apps/api/src/modules/automation-integrations/safe-http.ts",
+        "apps/api/src/modules/automation-integrations/sandbox.ts",
+        "apps/api/src/modules/automation-integrations/sql.ts",
+        "apps/api/src/modules/automation-integrations/typebot-converter.ts",
+        "apps/api/src/modules/automation-integrations/webhooks.ts",
+        "apps/api/src/modules/automation-integrations/webhooks.types.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "automations",
+      "baselineFeatures": "Draft/publish/version/binding, engine, waits, menus, subflows, AI/HTTP, box routing, conversation and media effects",
+      "preserve": "Keep current persisted execution, idempotency, UNKNOWN, scheduling, budgets and rollback flags",
+      "providerWorkProposed": "Replace concrete QR dependencies at ports only; preserve META and CENTRAL destinations",
+      "acceptanceProposed": "Text/media plus wait/restart, subflow, handoff, hours, failure and UNKNOWN across WAHA/META/CENTRAL; old definitions remain readable",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/automations/ai-budget.ts",
+        "apps/api/src/modules/automations/ai-effect.ts",
+        "apps/api/src/modules/automations/ai-policy.ts",
+        "apps/api/src/modules/automations/availability.ts",
+        "apps/api/src/modules/automations/box-directory.ts",
+        "apps/api/src/modules/automations/box-handoff-recovery.ts",
+        "apps/api/src/modules/automations/box-menu-runtime.ts",
+        "apps/api/src/modules/automations/box-routing-service.ts",
+        "apps/api/src/modules/automations/box-simulation-directory.ts",
+        "apps/api/src/modules/automations/business-hours.ts",
+        "apps/api/src/modules/automations/conversation-central.ts",
+        "apps/api/src/modules/automations/conversation-effect-proof.ts",
+        "apps/api/src/modules/automations/conversation-effect-protocol.ts",
+        "apps/api/src/modules/automations/conversation-effect.ts",
+        "apps/api/src/modules/automations/conversation-effects-repository.ts",
+        "apps/api/src/modules/automations/conversation-media.ts",
+        "apps/api/src/modules/automations/conversation-resources.ts",
+        "apps/api/src/modules/automations/conversation-runtime.ts",
+        "apps/api/src/modules/automations/data-nodes.ts",
+        "apps/api/src/modules/automations/domain-command-arguments.ts",
+        "apps/api/src/modules/automations/engine.ts",
+        "apps/api/src/modules/automations/errors.ts",
+        "apps/api/src/modules/automations/execution-inspection.ts",
+        "apps/api/src/modules/automations/http-effect.ts",
+        "apps/api/src/modules/automations/http-query-policy.ts",
+        "apps/api/src/modules/automations/io-payload.ts",
+        "apps/api/src/modules/automations/legacy-migration.ts",
+        "apps/api/src/modules/automations/media-capture.ts",
+        "apps/api/src/modules/automations/outbox-diagnostics.ts",
+        "apps/api/src/modules/automations/repository.ts",
+        "apps/api/src/modules/automations/runtime-state.ts",
+        "apps/api/src/modules/automations/service.ts",
+        "apps/api/src/modules/automations/simulation.ts",
+        "apps/api/src/modules/automations/subflow-dependencies.ts",
+        "apps/api/src/modules/automations/types.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "broker",
+      "baselineFeatures": "Overview, counts, health labels and dashboard models",
+      "preserve": "Keep organization-scoped aggregation and contracts",
+      "providerWorkProposed": "Extend provider enums and count both legacy QR and WAHA; label engine accurately",
+      "acceptanceProposed": "Provider counts and health remain consistent with channel/instance lists for multiple tenants",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/broker/overview.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/broker/overview.ts"
+      ]
+    },
+    {
+      "module": "channels",
+      "baselineFeatures": "Canonical QR/META/CENTRAL facade, creation/actions and operation profile",
+      "preserve": "Keep /v1/channels payloads, QR family, IDs, idempotency and readiness semantics",
+      "providerWorkProposed": "Replace hardcoded BAILEYS creation/joins by selected account provider and generic QR predicate",
+      "acceptanceProposed": "Same canonical QR API creates/operates WAHA; legacy BAILEYS and META/CENTRAL retained; no delivery claim from readiness alone",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/channels/automation-status.ts",
+        "apps/api/src/modules/channels/central-cutover-protocol.ts",
+        "apps/api/src/modules/channels/central-cutover-service.ts",
+        "apps/api/src/modules/channels/facade.ts",
+        "apps/api/src/modules/channels/operation-profile.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/channels/facade.ts",
+        "apps/api/src/modules/channels/operation-profile.ts"
+      ]
+    },
+    {
+      "module": "commercial-plans",
+      "baselineFeatures": "Versioned plans, assignments/overrides, flow flags and connection/user/message/pending usage",
+      "preserve": "Keep transactional limits and current usage semantics; storageBytes/aiTokens are null in baseline views",
+      "providerWorkProposed": "Ensure WAHA instances count once and do not bypass limits",
+      "acceptanceProposed": "Concurrent creation/send at limit denied consistently; assignments/overrides and retained UNKNOWN count persist",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/commercial-plans/service.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "evolution-fleet",
+      "baselineFeatures": "Engine registry, binding generation/fingerprint, admission budgets, lease and deprovision snapshots",
+      "preserve": "Keep fences, stable binding, drain/disable, quotas and lease recovery for legacy engines",
+      "providerWorkProposed": "Generalize engine kind/runtime/descriptor/register/cleanup, add WAHA adapters and scoped fingerprint; no global URL swap",
+      "acceptanceProposed": "Two engines plus DRAINING/DISABLED, stale generation during I/O, expired lease and deletion snapshot; no blind resend/rebind",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/evolution-fleet/cleanup.ts",
+        "apps/api/src/modules/evolution-fleet/config.ts",
+        "apps/api/src/modules/evolution-fleet/dispatch-trace.ts",
+        "apps/api/src/modules/evolution-fleet/errors.ts",
+        "apps/api/src/modules/evolution-fleet/registration.ts",
+        "apps/api/src/modules/evolution-fleet/runtime.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/evolution-fleet/cleanup.ts",
+        "apps/api/src/modules/evolution-fleet/config.ts",
+        "apps/api/src/modules/evolution-fleet/errors.ts",
+        "apps/api/src/modules/evolution-fleet/registration.ts",
+        "apps/api/src/modules/evolution-fleet/runtime.ts"
+      ]
+    },
+    {
+      "module": "flows",
+      "baselineFeatures": "Legacy/native flows, versions/publication/executions, delegated installation/grants and cutover",
+      "preserve": "Keep existing flow artifacts, ownership, grant/identity proofs and editor behavior",
+      "providerWorkProposed": "Expand BAILEYS-only delegated target checks to explicit generic QR capability",
+      "acceptanceProposed": "Native and delegated flow through WAHA preserves grants, pause/resume, human takeover, cutover and unknown effect behavior",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/flows/chatwoot-events.ts",
+        "apps/api/src/modules/flows/chatwoot-service.ts",
+        "apps/api/src/modules/flows/delegation/broker-reopen-proof.ts",
+        "apps/api/src/modules/flows/delegation/cutover.ts",
+        "apps/api/src/modules/flows/delegation/executions.ts",
+        "apps/api/src/modules/flows/delegation/installation/adapter.ts",
+        "apps/api/src/modules/flows/delegation/installation/contracts.ts",
+        "apps/api/src/modules/flows/delegation/installation/service.ts",
+        "apps/api/src/modules/flows/delegation/installation/vault.ts",
+        "apps/api/src/modules/flows/delegation/native-adapter.ts",
+        "apps/api/src/modules/flows/delegation/native-context.ts",
+        "apps/api/src/modules/flows/delegation/native-ownership-contracts.ts",
+        "apps/api/src/modules/flows/delegation/native-rate-limit.ts",
+        "apps/api/src/modules/flows/delegation/native-runtime.ts",
+        "apps/api/src/modules/flows/delegation/origin-approval.ts",
+        "apps/api/src/modules/flows/delegation/registration/adapter.ts",
+        "apps/api/src/modules/flows/delegation/registration/core.ts",
+        "apps/api/src/modules/flows/delegation/registration/runtime.ts",
+        "apps/api/src/modules/flows/delegation/registration/service.ts",
+        "apps/api/src/modules/flows/delegation/remote.ts",
+        "apps/api/src/modules/flows/delegation/runtime.ts",
+        "apps/api/src/modules/flows/delegation/service.ts",
+        "apps/api/src/modules/flows/service.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/flows/delegation/cutover.ts",
+        "apps/api/src/modules/flows/delegation/native-context.ts",
+        "apps/api/src/modules/flows/delegation/registration/core.ts"
+      ]
+    },
+    {
+      "module": "guided-setup",
+      "baselineFeatures": "Guided setup state and actions for supported tenants/channels",
+      "preserve": "Keep feature flags, scope and business onboarding journey",
+      "providerWorkProposed": "Use WAHA-capable account/default and readiness checks",
+      "acceptanceProposed": "New tenant reaches configured QR channel via UI without Evolution variables or fake connection state",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/guided-setup/actions.ts",
+        "apps/api/src/modules/guided-setup/audit.ts",
+        "apps/api/src/modules/guided-setup/binding-scope.ts",
+        "apps/api/src/modules/guided-setup/graph-scope.ts",
+        "apps/api/src/modules/guided-setup/native-owner.ts",
+        "apps/api/src/modules/guided-setup/native-proof.ts",
+        "apps/api/src/modules/guided-setup/native-reader.ts",
+        "apps/api/src/modules/guided-setup/native-snapshot.ts",
+        "apps/api/src/modules/guided-setup/native-test.ts",
+        "apps/api/src/modules/guided-setup/package-mapping.ts",
+        "apps/api/src/modules/guided-setup/proof.ts",
+        "apps/api/src/modules/guided-setup/readiness.ts",
+        "apps/api/src/modules/guided-setup/repository.ts",
+        "apps/api/src/modules/guided-setup/rollout.ts",
+        "apps/api/src/modules/guided-setup/service.ts",
+        "apps/api/src/modules/guided-setup/team-eligibility.ts",
+        "apps/api/src/modules/guided-setup/test-media.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "history-import",
+      "baselineFeatures": "Legacy read-only Evolution PostgreSQL history import, authority snapshots and paged text extraction",
+      "preserve": "Keep legacy imports and non-triggering historical semantics",
+      "providerWorkProposed": "Add separate WAHA history source with verified limits; do not query Evolution tables for GOWS",
+      "acceptanceProposed": "Live/history overlap dedupes; paused/cancelled/stale binding rejected; no historical campaign/bot replay",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/history-import/contract.ts",
+        "apps/api/src/modules/history-import/postgres-source.ts",
+        "apps/api/src/modules/history-import/qr-writer.ts",
+        "apps/api/src/modules/history-import/runtime.ts",
+        "apps/api/src/modules/history-import/service.ts",
+        "apps/api/src/modules/history-import/store.ts",
+        "apps/api/src/modules/history-import/types.ts",
+        "apps/api/src/modules/history-import/worker.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/history-import/postgres-source.ts",
+        "apps/api/src/modules/history-import/qr-writer.ts",
+        "apps/api/src/modules/history-import/runtime.ts",
+        "apps/api/src/modules/history-import/service.ts"
+      ]
+    },
+    {
+      "module": "history-sync",
+      "baselineFeatures": "V2 source journal/staging/catalogue, live dispatcher, owner authority, progress, media and receipts",
+      "preserve": "Keep durable ownership/custody, hashes/order, epoch and acknowledgement boundaries",
+      "providerWorkProposed": "Replace Baileys media download and source codecs with validated GOWS source; propagate config to history worker",
+      "acceptanceProposed": "Crash at producer commit/dispatch/Broker commit/receipt produces replay without loss or duplicate effects for each supported event class",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/history-sync/authority.ts",
+        "apps/api/src/modules/history-sync/catalogue.ts",
+        "apps/api/src/modules/history-sync/connection-admission.ts",
+        "apps/api/src/modules/history-sync/consumer.ts",
+        "apps/api/src/modules/history-sync/contract.ts",
+        "apps/api/src/modules/history-sync/delivery-store.ts",
+        "apps/api/src/modules/history-sync/live-fact.ts",
+        "apps/api/src/modules/history-sync/live-media-recovery.ts",
+        "apps/api/src/modules/history-sync/progress-service.ts",
+        "apps/api/src/modules/history-sync/progress.ts",
+        "apps/api/src/modules/history-sync/projector.ts",
+        "apps/api/src/modules/history-sync/runtime.ts",
+        "apps/api/src/modules/history-sync/source.ts",
+        "apps/api/src/modules/history-sync/store.ts",
+        "apps/api/src/modules/history-sync/worker.ts",
+        "apps/api/src/modules/history-sync/writer.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/history-sync/authority.ts",
+        "apps/api/src/modules/history-sync/connection-admission.ts",
+        "apps/api/src/modules/history-sync/live-fact.ts",
+        "apps/api/src/modules/history-sync/live-media-recovery.ts",
+        "apps/api/src/modules/history-sync/runtime.ts",
+        "apps/api/src/modules/history-sync/worker.ts"
+      ]
+    },
+    {
+      "module": "instances",
+      "baselineFeatures": "Provision/connect/challenge/poll/disconnect/delete sagas and workspace identity/settings",
+      "preserve": "Keep idempotency, uncertainty reconciliation, QR expiry and last-operation guards",
+      "providerWorkProposed": "WAHA lifecycle/admin adapter; explicit capabilities and mapping; new kind and provider account",
+      "acceptanceProposed": "Timeout after accepted create/connect reconciles without duplicate session; status/QR transitions exact; unsupported settings fail explicitly",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/instances/challenges.ts",
+        "apps/api/src/modules/instances/idempotency.ts",
+        "apps/api/src/modules/instances/repository.ts",
+        "apps/api/src/modules/instances/service.ts",
+        "apps/api/src/modules/instances/upstream-key.ts",
+        "apps/api/src/modules/instances/workspace.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/instances/workspace.ts"
+      ]
+    },
+    {
+      "module": "integrations",
+      "baselineFeatures": "JRC account/inbox provisioning/control/embed, live mirror, receipts, human intents, campaigns, group bridge and Nico",
+      "preserve": "Keep signed authority, account/inbox identity, cycle fences, echo suppression, receipt and UNKNOWN behavior",
+      "providerWorkProposed": "Use normalized QR messaging/media/session ports and update BAILEYS-only checks; coordinate JR code audit",
+      "acceptanceProposed": "Broker to JR and JR to WAHA text/media/group with restart/duplicate/delayed ACK, campaign, human takeover and multi-inbox isolation",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/integrations/chatwoot-attendance-events.ts",
+        "apps/api/src/modules/integrations/chatwoot-attendance-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-attendance-store.ts",
+        "apps/api/src/modules/integrations/chatwoot-campaign-authority.ts",
+        "apps/api/src/modules/integrations/chatwoot-campaign-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-client.ts",
+        "apps/api/src/modules/integrations/chatwoot-compatibility.ts",
+        "apps/api/src/modules/integrations/chatwoot-context.ts",
+        "apps/api/src/modules/integrations/chatwoot-control-auth.ts",
+        "apps/api/src/modules/integrations/chatwoot-control-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-conversation-cycle.ts",
+        "apps/api/src/modules/integrations/chatwoot-destination.ts",
+        "apps/api/src/modules/integrations/chatwoot-events.ts",
+        "apps/api/src/modules/integrations/chatwoot-group-worker.ts",
+        "apps/api/src/modules/integrations/chatwoot-health.ts",
+        "apps/api/src/modules/integrations/chatwoot-human-intent.ts",
+        "apps/api/src/modules/integrations/chatwoot-initial-identity.ts",
+        "apps/api/src/modules/integrations/chatwoot-live-dispatch.ts",
+        "apps/api/src/modules/integrations/chatwoot-live-ingress.ts",
+        "apps/api/src/modules/integrations/chatwoot-mirror-context.ts",
+        "apps/api/src/modules/integrations/chatwoot-native-greeting.ts",
+        "apps/api/src/modules/integrations/chatwoot-onboarding.ts",
+        "apps/api/src/modules/integrations/chatwoot-pair-action-store.ts",
+        "apps/api/src/modules/integrations/chatwoot-provisioner.ts",
+        "apps/api/src/modules/integrations/chatwoot-routing-context.ts",
+        "apps/api/src/modules/integrations/chatwoot-runtime-event.ts",
+        "apps/api/src/modules/integrations/chatwoot-runtime-ingress.ts",
+        "apps/api/src/modules/integrations/chatwoot-runtime-media.ts",
+        "apps/api/src/modules/integrations/chatwoot-safe-http.ts",
+        "apps/api/src/modules/integrations/chatwoot-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-worker.ts",
+        "apps/api/src/modules/integrations/confirm-expired-status.ts",
+        "apps/api/src/modules/integrations/delivery-summary.ts",
+        "apps/api/src/modules/integrations/direct-receipt-contract.ts",
+        "apps/api/src/modules/integrations/direct-receipt-stores.ts",
+        "apps/api/src/modules/integrations/direct-source-policy.ts",
+        "apps/api/src/modules/integrations/embed/apps.ts",
+        "apps/api/src/modules/integrations/embed/authorization.ts",
+        "apps/api/src/modules/integrations/embed/frame-policy.ts",
+        "apps/api/src/modules/integrations/embed/repository.ts",
+        "apps/api/src/modules/integrations/embed/session.ts",
+        "apps/api/src/modules/integrations/freeze-reply-cohort.ts",
+        "apps/api/src/modules/integrations/integration-error.ts",
+        "apps/api/src/modules/integrations/job-failure-diagnostics.ts",
+        "apps/api/src/modules/integrations/nico-takeover-store.ts",
+        "apps/api/src/modules/integrations/nico-takeover-types.ts",
+        "apps/api/src/modules/integrations/nico-takeovers.ts",
+        "apps/api/src/modules/integrations/reconcile-direct-reply.ts",
+        "apps/api/src/modules/integrations/review-pending-mirror.ts",
+        "apps/api/src/modules/integrations/review-pre-dispatch-mirror.ts",
+        "apps/api/src/modules/integrations/runtime.ts",
+        "apps/api/src/modules/integrations/secrets.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/integrations/chatwoot-campaign-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-control-auth.ts",
+        "apps/api/src/modules/integrations/chatwoot-control-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-health.ts",
+        "apps/api/src/modules/integrations/chatwoot-initial-identity.ts",
+        "apps/api/src/modules/integrations/chatwoot-onboarding.ts",
+        "apps/api/src/modules/integrations/chatwoot-routing-context.ts",
+        "apps/api/src/modules/integrations/chatwoot-service.ts",
+        "apps/api/src/modules/integrations/chatwoot-worker.ts",
+        "apps/api/src/modules/integrations/direct-receipt-contract.ts",
+        "apps/api/src/modules/integrations/direct-receipt-stores.ts",
+        "apps/api/src/modules/integrations/embed/authorization.ts",
+        "apps/api/src/modules/integrations/reconcile-direct-reply.ts",
+        "apps/api/src/modules/integrations/review-pending-mirror.ts",
+        "apps/api/src/modules/integrations/review-pre-dispatch-mirror.ts",
+        "apps/api/src/modules/integrations/runtime.ts"
+      ]
+    },
+    {
+      "module": "lifecycle",
+      "baselineFeatures": "Archive/deletion, scoped deprovision, retention and cleanup workers",
+      "preserve": "Keep separate lifecycle authorities, leases, KEEP objects and retained receipts",
+      "providerWorkProposed": "Resolve engine adapter from immutable cleanup snapshot and retain legacy cleanup support",
+      "acceptanceProposed": "Delete one WAHA session without touching another tenant; worker restart safe; KEEP/receipt/UNKNOWN retention holds",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/lifecycle/group-removal-repository.ts",
+        "apps/api/src/modules/lifecycle/group-removal-service.ts",
+        "apps/api/src/modules/lifecycle/purge-order.ts",
+        "apps/api/src/modules/lifecycle/service.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/lifecycle/service.ts"
+      ]
+    },
+    {
+      "module": "media-custody",
+      "baselineFeatures": "Private media ownership, hash/byte integrity and custody operations",
+      "preserve": "Keep tenant/capability-based access, receipt evidence and KEEP rules",
+      "providerWorkProposed": "WAHA source downloader must supply bytes/MIME/name/hash securely; private origin and streaming limits",
+      "acceptanceProposed": "Incoming/outgoing image/audio/video/document/sticker where supported; denied cross-tenant retrieval, expired source, hash mismatch and partial transfer",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/media-custody/service.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "memberships",
+      "baselineFeatures": "Organization membership/roles and active access",
+      "preserve": "Keep current role as database authority and tenant isolation",
+      "providerWorkProposed": "No provider-specific privilege bypass",
+      "acceptanceProposed": "Role downgrade/removal concurrent with operation denies unauthorized mutations",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/memberships/repository.ts",
+        "apps/api/src/modules/memberships/service.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "messaging",
+      "baselineFeatures": "Channels/contacts/conversations, text/media/templates, bots, outbox/dispatcher, ACK/status, QR identity/observations and partner sends",
+      "preserve": "Keep public accepted/sending/sent/delivered/read/failed/UNKNOWN, idempotency, no blind replay, custody and tenant scope",
+      "providerWorkProposed": "Generic QR predicate/ports, separate WAHA parser, opaque message IDs, scoped receipts and ACK map; legacy parser retained",
+      "acceptanceProposed": "Full send/receive/duplicate/out-of-order matrix and timeout boundaries; all media formats by entrypoint; physical ACK correlation cannot rely on timestamp/phone guess",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/messaging/bot-runner.ts",
+        "apps/api/src/modules/messaging/central-dispatcher.ts",
+        "apps/api/src/modules/messaging/central-transport.ts",
+        "apps/api/src/modules/messaging/conversation-facts.ts",
+        "apps/api/src/modules/messaging/credentials.ts",
+        "apps/api/src/modules/messaging/dispatcher.ts",
+        "apps/api/src/modules/messaging/durable-private-media.ts",
+        "apps/api/src/modules/messaging/inbound-notices.ts",
+        "apps/api/src/modules/messaging/ingest.ts",
+        "apps/api/src/modules/messaging/media-store.ts",
+        "apps/api/src/modules/messaging/membership.ts",
+        "apps/api/src/modules/messaging/message-state.ts",
+        "apps/api/src/modules/messaging/origin-receipt.ts",
+        "apps/api/src/modules/messaging/partner-authority.ts",
+        "apps/api/src/modules/messaging/partner-media.ts",
+        "apps/api/src/modules/messaging/partner-text.ts",
+        "apps/api/src/modules/messaging/private-media-cleanup.ts",
+        "apps/api/src/modules/messaging/private-media-config.ts",
+        "apps/api/src/modules/messaging/private-media-lifecycle-runtime.ts",
+        "apps/api/src/modules/messaging/private-media-runtime.ts",
+        "apps/api/src/modules/messaging/private-media-worker.ts",
+        "apps/api/src/modules/messaging/private-object-store.ts",
+        "apps/api/src/modules/messaging/qr-connection-order.ts",
+        "apps/api/src/modules/messaging/qr-contact-persistence.ts",
+        "apps/api/src/modules/messaging/qr-events.ts",
+        "apps/api/src/modules/messaging/qr-group-events.ts",
+        "apps/api/src/modules/messaging/qr-identity.ts",
+        "apps/api/src/modules/messaging/qr-outbound-observation.ts",
+        "apps/api/src/modules/messaging/qr-service.ts",
+        "apps/api/src/modules/messaging/repository.ts",
+        "apps/api/src/modules/messaging/service.ts",
+        "apps/api/src/modules/messaging/types.ts",
+        "apps/api/src/modules/messaging/worker.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/messaging/credentials.ts",
+        "apps/api/src/modules/messaging/dispatcher.ts",
+        "apps/api/src/modules/messaging/origin-receipt.ts",
+        "apps/api/src/modules/messaging/partner-authority.ts",
+        "apps/api/src/modules/messaging/partner-media.ts",
+        "apps/api/src/modules/messaging/partner-text.ts",
+        "apps/api/src/modules/messaging/qr-events.ts",
+        "apps/api/src/modules/messaging/qr-outbound-observation.ts",
+        "apps/api/src/modules/messaging/qr-service.ts",
+        "apps/api/src/modules/messaging/repository.ts",
+        "apps/api/src/modules/messaging/service.ts",
+        "apps/api/src/modules/messaging/types.ts",
+        "apps/api/src/modules/messaging/worker.ts"
+      ]
+    },
+    {
+      "module": "meta-onboarding",
+      "baselineFeatures": "Meta onboarding/assets/credentials and current Meta channel path",
+      "preserve": "Keep Meta independent from QR change",
+      "providerWorkProposed": "Ensure WAHA does not enter Meta-only branches; retain templates/Graph/webhooks",
+      "acceptanceProposed": "Meta onboarding, text/media/template and webhook contract regression with WAHA configured concurrently",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/meta-onboarding/graph.ts",
+        "apps/api/src/modules/meta-onboarding/service.ts",
+        "apps/api/src/modules/meta-onboarding/webhook.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "observability",
+      "baselineFeatures": "Operational diagnostics, readiness and summary evidence",
+      "preserve": "Keep honest observed state and redaction",
+      "providerWorkProposed": "Stop interpreting all instances as Evolution; provider-specific health plus generic QR summary",
+      "acceptanceProposed": "Engine down/stale binding/history blocked/worker unhealthy visible without false delivery readiness",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/observability/service.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/observability/service.ts"
+      ]
+    },
+    {
+      "module": "organizations",
+      "baselineFeatures": "Organization models and creation/read lifecycle",
+      "preserve": "Keep multi-client semantics and audit",
+      "providerWorkProposed": "Ensure account creation uses Broker-B selected provider through proper service",
+      "acceptanceProposed": "Independent A/B tenants and suspended C, same display name, no shared IDs/session/auth state",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/organizations/bootstrap.ts",
+        "apps/api/src/modules/organizations/onboarding-input.ts",
+        "apps/api/src/modules/organizations/repository.ts",
+        "apps/api/src/modules/organizations/tenant-create.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/organizations/bootstrap.ts",
+        "apps/api/src/modules/organizations/tenant-create.ts"
+      ]
+    },
+    {
+      "module": "partner-events",
+      "baselineFeatures": "Persisted partner subscriptions/events and signed outbound webhooks",
+      "preserve": "Keep retry policy, signature, scope, page fairness and causal IDs",
+      "providerWorkProposed": "Extend any published provider enum explicitly; preserve old payload versions",
+      "acceptanceProposed": "Duplicate delivery handled by consumer; disabled/revoked endpoint key denied; WAHA events retain tenant/channel identity",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/partner-events/ack-contract.ts",
+        "apps/api/src/modules/partner-events/service.ts",
+        "apps/api/src/modules/partner-events/worker.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "platform",
+      "baselineFeatures": "Admin tenant/user management, commercial plans, limits and operational controls",
+      "preserve": "Keep RBAC, audit, tenant status, quotas and admin UX",
+      "providerWorkProposed": "Replace default BAILEYS insertion for new Broker-B tenants with WAHA_GOWS; no reclassification of old rows",
+      "acceptanceProposed": "New tenant onboarding plus change plan/suspend/reactivate/role tests with both old and new provider rows",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/platform/crypto.ts",
+        "apps/api/src/modules/platform/login-policy.ts",
+        "apps/api/src/modules/platform/password-reset.ts",
+        "apps/api/src/modules/platform/service.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/platform/service.ts"
+      ]
+    },
+    {
+      "module": "provider-accounts",
+      "baselineFeatures": "Logical provider account inventory, filters and cursors",
+      "preserve": "Keep org/provider uniqueness and existing account IDs",
+      "providerWorkProposed": "Expand enums/cursor typing, add selected-provider logical account helper, WAHA default",
+      "acceptanceProposed": "Old cursor/contracts work as documented; new kind paginates; tenant/filter mismatch rejected",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/provider-accounts/repository.ts",
+        "apps/api/src/modules/provider-accounts/service.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/provider-accounts/repository.ts",
+        "apps/api/src/modules/provider-accounts/service.ts"
+      ]
+    },
+    {
+      "module": "reconciliation",
+      "baselineFeatures": "Lookup-based recovery of uncertain provisioning operations",
+      "preserve": "Keep reconciliation instead of blind duplicate provision",
+      "providerWorkProposed": "Implement WAHA admin lookup/absence semantics accurately",
+      "acceptanceProposed": "Accepted create then lost response resolves one existing session; inconclusive lookup remains uncertain",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/reconciliation/reconcile-provisioning.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "support",
+      "baselineFeatures": "Support requests and operator/admin workflow",
+      "preserve": "Keep permissions, response metadata and sanitized errors",
+      "providerWorkProposed": "Expose new provider diagnostics without session/auth bytes",
+      "acceptanceProposed": "Open/list/update under correct roles/tenant after migration",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/support/service.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "tenancy",
+      "baselineFeatures": "Runtime organization activity, limits and scoped resource guards",
+      "preserve": "Keep database revalidation and transactional locks",
+      "providerWorkProposed": "Count WAHA as QR instance for existing capacity rules",
+      "acceptanceProposed": "Concurrent tenant A limit exhaustion does not block B; suspended C cannot dispatch after stale token admission",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/tenancy/operational-limits.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "users",
+      "baselineFeatures": "User identity and account models",
+      "preserve": "Keep identifier stability, authentication relation and membership constraints",
+      "providerWorkProposed": "No provider coupling expected; regression requirement",
+      "acceptanceProposed": "User admin and membership lifecycle unaffected by added provider enum",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/users/repository.ts"
+      ],
+      "couplingFiles": []
+    },
+    {
+      "module": "whatsapp-groups",
+      "baselineFeatures": "Group catalog/refresh/selection, webhook configuration/events, automation authority and human ingress",
+      "preserve": "Keep exact group identity, revision/freshness, current selection and tenant guards",
+      "providerWorkProposed": "Generic group/catalog/identity port plus WAHA event/media mapping; no fabricated catalog/counts",
+      "acceptanceProposed": "Create/read/refresh selection in existing product scope, group incoming/outgoing text/media, membership and owner change during I/O, duplicate native IDs",
+      "validationStatus": "not individually homologated; see limited executed baseline in main report",
+      "sourceFiles": [
+        "apps/api/src/modules/whatsapp-groups/automation-authority.ts",
+        "apps/api/src/modules/whatsapp-groups/automation-runtime.ts",
+        "apps/api/src/modules/whatsapp-groups/bridge-policy.ts",
+        "apps/api/src/modules/whatsapp-groups/central-group-dispatch.ts",
+        "apps/api/src/modules/whatsapp-groups/central-group-store.ts",
+        "apps/api/src/modules/whatsapp-groups/events.ts",
+        "apps/api/src/modules/whatsapp-groups/group-central-identity.ts",
+        "apps/api/src/modules/whatsapp-groups/human-ingress.ts",
+        "apps/api/src/modules/whatsapp-groups/provider-scope.ts",
+        "apps/api/src/modules/whatsapp-groups/service.ts",
+        "apps/api/src/modules/whatsapp-groups/webhook-configuration.ts"
+      ],
+      "couplingFiles": [
+        "apps/api/src/modules/whatsapp-groups/automation-authority.ts",
+        "apps/api/src/modules/whatsapp-groups/automation-runtime.ts",
+        "apps/api/src/modules/whatsapp-groups/central-group-store.ts",
+        "apps/api/src/modules/whatsapp-groups/events.ts",
+        "apps/api/src/modules/whatsapp-groups/human-ingress.ts",
+        "apps/api/src/modules/whatsapp-groups/service.ts",
+        "apps/api/src/modules/whatsapp-groups/webhook-configuration.ts"
+      ]
+    }
+  ],
+  "functionalBreakdowns": [
+    {
+      "feature": "Media by public entrypoint",
+      "evidence": [
+        "packages/contracts/src/messaging/schemas.ts:18-23",
+        "packages/contracts/src/messaging/schemas.ts:151-160"
+      ],
+      "baseline": "Partner upload metadata exposes image/audio/video/document up to 16 MiB; message view also exposes sticker. Do not infer all entrypoints accept sticker.",
+      "gate": "Matrix by format x incoming/outgoing x individual/group x Broker/JR/partner/automation; actual WAHA capability and file integrity must pass each claimed cell."
+    },
+    {
+      "feature": "Historical source vs live source",
+      "evidence": [
+        "integrations/evolution-origin-journal/src/live-projection.mjs",
+        "apps/api/src/modules/history-import/postgres-source.ts",
+        "apps/api/src/modules/history-sync/runtime.ts"
+      ],
+      "baseline": "Legacy SQL text import and V2 source journal are different capabilities; source live projection is restricted.",
+      "gate": "Per-event durability gate; stock webhook success does not prove pre-webhook journal; unsupported events explicitly recorded."
+    },
+    {
+      "feature": "Native and delegated automation",
+      "evidence": [
+        "apps/api/src/modules/flows/delegation",
+        "apps/api/src/modules/automations",
+        "apps/api/src/modules/automation-integrations/typebot-converter.ts"
+      ],
+      "baseline": "Feature family includes legacy Typebot, native Flow, V2 runtime and delegated JR execution; not a single sendText function.",
+      "gate": "Existing version, import/publish, owner/cutover/grant, waits/restart and media effects on actual selected provider."
+    },
+    {
+      "feature": "Campaigns and partner delivery",
+      "evidence": [
+        "apps/api/src/modules/integrations/chatwoot-campaign-service.ts",
+        "apps/api/src/modules/messaging/partner-text.ts",
+        "apps/api/src/modules/partner-events"
+      ],
+      "baseline": "Distinct producers share tenant/channel authority and idempotent messaging, not engine-public access.",
+      "gate": "Quota/campaign ownership/recipient input/idempotency, ambiguous timeout and ACK, per-tenant rate limit and webhook delivery."
+    },
+    {
+      "feature": "Full SaaS metering boundary",
+      "evidence": [
+        "apps/api/src/modules/commercial-plans/service.ts:13-24",
+        "apps/api/src/modules/tenancy/operational-limits.ts"
+      ],
+      "baseline": "Connection/user/message/pending limits implemented; storageBytes and aiTokens exposed as null in assignment views.",
+      "gate": "Preserve effective limits and do not promise full billing/metering from null fields; no new billing implementation implied."
+    }
+  ],
+  "routeLiteralInventory": [
+    {
+      "method": "POST",
+      "localPath": "/v1/api-keys",
+      "file": "apps/api/src/http/routes/api-keys.ts",
+      "line": 123
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/api-keys",
+      "file": "apps/api/src/http/routes/api-keys.ts",
+      "line": 148
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/api-keys/:id",
+      "file": "apps/api/src/http/routes/api-keys.ts",
+      "line": 165
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/local-channels",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 38
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/local-teams",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 44
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/attendance/local-teams",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 46
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/attendance/local-teams/:teamId",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 48
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/attendance/local-teams/:teamId/members",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 50
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/local-channels/:channelId/catalog",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 52
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/local-channels/:channelId/queue",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 54
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/attendance/local-conversations/:conversationId/assignment",
+      "file": "apps/api/src/http/routes/attendance-local.ts",
+      "line": 56
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/attendance/conversations/:id/resume",
+      "file": "apps/api/src/http/routes/attendance-resume.ts",
+      "line": 28
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/resume-operations/:id",
+      "file": "apps/api/src/http/routes/attendance-resume.ts",
+      "line": 30
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/attendance/conversations/:id/resume-context",
+      "file": "apps/api/src/http/routes/attendance-resume.ts",
+      "line": 31
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/auth/login",
+      "file": "apps/api/src/http/routes/auth.ts",
+      "line": 148
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/auth/select-organization",
+      "file": "apps/api/src/http/routes/auth.ts",
+      "line": 192
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/auth/refresh",
+      "file": "apps/api/src/http/routes/auth.ts",
+      "line": 223
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/auth/logout",
+      "file": "apps/api/src/http/routes/auth.ts",
+      "line": 246
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automation-imports/preview",
+      "file": "apps/api/src/http/routes/automation-imports.ts",
+      "line": 21
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automation-imports",
+      "file": "apps/api/src/http/routes/automation-imports.ts",
+      "line": 22
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automation-packages/preview",
+      "file": "apps/api/src/http/routes/automation-packages.ts",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automation-packages",
+      "file": "apps/api/src/http/routes/automation-packages.ts",
+      "line": 40
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automation-packages/:id",
+      "file": "apps/api/src/http/routes/automation-packages.ts",
+      "line": 43
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automation-packages/:id/publish",
+      "file": "apps/api/src/http/routes/automation-packages.ts",
+      "line": 45
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/package",
+      "file": "apps/api/src/http/routes/automation-packages.ts",
+      "line": 48
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/webhooks",
+      "file": "apps/api/src/http/routes/automation-webhooks.ts",
+      "line": 14
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/webhooks",
+      "file": "apps/api/src/http/routes/automation-webhooks.ts",
+      "line": 15
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/webhooks/:id",
+      "file": "apps/api/src/http/routes/automation-webhooks.ts",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "localPath": "/hooks/:token",
+      "file": "apps/api/src/http/routes/automation-webhooks.ts",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/channels/:channelId/box-routing",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 38
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/automations/:id/channels/:channelId/box-routing",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 39
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/resource-channels",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 40
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/channels/:channelId/action-catalog",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 41
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/channels/:channelId/action-resources",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/channels/:channelId/media",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 43
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/channels/:channelId/media/:mediaId/revoke",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 44
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/channels/:channelId/media",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 46
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/status",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 57
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automation-nodes",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 58
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 59
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/migrations/legacy",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 64
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/migrations/legacy",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 65
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/migrations/legacy/:id/cutover",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 66
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/migrations/legacy/:id/rollback",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 67
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 69
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 70
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/ai-credentials",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 71
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/http-credentials",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 74
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/subflow-catalog",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 77
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/automations/:id",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 80
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/validate",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 81
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/simulate",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 82
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/publish",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 83
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/archive",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 84
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/versions",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 85
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/automations/:id/bindings",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 86
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/automations/:id/bindings",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 87
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/automations/:id/bindings/:bindingId",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 88
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/executions",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 89
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/executions/:id",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 91
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/executions/:id/playground",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 92
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/executions/:id/simulate",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 93
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/executions/:id/cancel",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 94
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/executions/:id/retry",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 95
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/executions/:id/reconcile",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 96
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/executions/:id/resume",
+      "file": "apps/api/src/http/routes/automations.ts",
+      "line": 97
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/history-sync/v2/progress",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 70
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/history-import/capability",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 76
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/history-import",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 82
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/history-import/by-request/:requestId",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 84
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/history-import/:operationId",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 86
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/history-import/:operationId/advance",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 88
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/history-import/:operationId/cancel",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 90
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/central/inboxes",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 92
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/central/inboxes/:inboxId/preview",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 93
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/central/operations/:operationId",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 94
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/central/operations/by-key/:key",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 95
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/central/operations/:operationId/cancel",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 96
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/central/operations/:operationId/advance",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 97
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/central/operations/:operationId/rollback",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 98
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/central-operation",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 99
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/deletion/:operationId/reconcile",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 103
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/deletion-preview",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 107
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/deletion",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 110
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/deletion/:operationId",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 114
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 119
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/archive",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 127
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 128
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/operation-profile",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 131
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/channels/:id",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 134
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/status",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 138
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 142
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/pair",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 149
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/reconnect",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 157
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/disconnect",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 165
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/automation",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 172
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/channels/:id/automation",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 176
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/channels/:id/destination",
+      "file": "apps/api/src/http/routes/channels.ts",
+      "line": 180
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/context",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 43
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/resources",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 47
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/onboarding",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 50
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/routing-context",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 56
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/campaign-transport",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 65
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/campaign-intents",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 68
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:conversationId/campaign-messages/:messageId",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 78
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/status",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 84
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/history-sync/v2/progress",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 87
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/pair-operations/:operationId",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 90
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/pair",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 98
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/disconnect",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 105
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/confirm-identity",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 112
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/agents",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 115
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/onboarding",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 118
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/onboarding/:operationId",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 124
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/onboarding/:operationId/recover",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 127
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control-credentials",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 133
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/operator-grants",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 136
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/operator-grants",
+      "file": "apps/api/src/http/routes/chatwoot-control.ts",
+      "line": 139
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/embed-apps",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 48
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/embed-apps/:id",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 51
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/embed-apps/:id/install",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 54
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/embed/apps/:id/policy",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 57
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/embed/authorizations",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 59
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/embed/authorizations/:id",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 66
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/embed/authorizations/:id/approve",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 68
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/embed/authorizations/:id/deny",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 71
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/embed/authorizations/:id/exchange",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 74
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/embed/connections/:id/status",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 82
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/embed/connections/:id/pair",
+      "file": "apps/api/src/http/routes/chatwoot-embed.ts",
+      "line": 89
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/console/auth/select-organization",
+      "file": "apps/api/src/http/routes/console-auth.ts",
+      "line": 319
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/console/auth/restore",
+      "file": "apps/api/src/http/routes/console-auth.ts",
+      "line": 342
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/console/auth/switch-organization",
+      "file": "apps/api/src/http/routes/console-auth.ts",
+      "line": 359
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/console/auth/logout",
+      "file": "apps/api/src/http/routes/console-auth.ts",
+      "line": 386
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/credentials",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/credentials",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 18
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/credentials/:id",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 19
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/credentials/:id",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 20
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/credentials/:id/ai-policy",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 21
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/credentials/:id/http-policy",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 22
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/credentials/:id",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 23
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/credentials/:id/test",
+      "file": "apps/api/src/http/routes/credentials.ts",
+      "line": 24
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flow-delegations/targets",
+      "file": "apps/api/src/http/routes/flow-delegation.ts",
+      "line": 58
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/sessions",
+      "file": "apps/api/src/http/routes/flow-delegation.ts",
+      "line": 59
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/sessions/:id",
+      "file": "apps/api/src/http/routes/flow-delegation.ts",
+      "line": 60
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/executor-profiles",
+      "file": "apps/api/src/http/routes/flow-delegation.ts",
+      "line": 61
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/flow-delegations/member-grants",
+      "file": "apps/api/src/http/routes/flow-delegation.ts",
+      "line": 62
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-installation-grants",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 77
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-installation-grants/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 78
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-registration-challenges",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 81
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-registration-challenges/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 82
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-registrations/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 83
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-credentials",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 85
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-credentials/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 86
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-cutovers/:id/reopen-proof",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 102
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-installation-grants/:id/claim",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 103
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flow-delegations/native-registration-challenges/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 106
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-registrations",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 107
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flow-delegations/native-context",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 109
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-sessions",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 113
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-sessions/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 114
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flow-delegations/native-installations/:id/renew",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 123
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/flow-delegations/native-installations/:id",
+      "file": "apps/api/src/http/routes/flow-native.ts",
+      "line": 124
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/chatwoot/inboxes",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/chatwoot/bind",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 39
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/chatwoot/:id/disable",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 41
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/chatwoot/:id/reconcile",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/:id/chatwoot/runs",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 43
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/chatwoot/:id/events",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 47
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/status",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 56
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 57
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/channels",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 58
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/library",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 59
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/import-preview",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 62
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 65
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/:id",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 68
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/flows/:id",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 69
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/:id/export",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 70
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/validate",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 73
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/publish",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 76
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/bind",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 77
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/unbind",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 78
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/flows/:id/runs",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 79
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/flows/:id/simulate",
+      "file": "apps/api/src/http/routes/flows.ts",
+      "line": 80
+    },
+    {
+      "method": "POST",
+      "localPath": "/groups/:id/company-removal-preview",
+      "file": "apps/api/src/http/routes/group-removal.ts",
+      "line": 10
+    },
+    {
+      "method": "POST",
+      "localPath": "/groups/:id/company-removals",
+      "file": "apps/api/src/http/routes/group-removal.ts",
+      "line": 12
+    },
+    {
+      "method": "GET",
+      "localPath": "/group-company-removals/:operationId",
+      "file": "apps/api/src/http/routes/group-removal.ts",
+      "line": 18
+    },
+    {
+      "method": "GET",
+      "localPath": "/groups/:id/company-removals",
+      "file": "apps/api/src/http/routes/group-removal.ts",
+      "line": 20
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/guided-setups/availability",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 41
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/guided-setups",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 42
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 43
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/guided-setups/:id",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 45
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/guided-setups/:id",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 46
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/cancel",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 48
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/check",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 50
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/package-bindings",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 52
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/test",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 54
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/proof",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 56
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/activate",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 58
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/reconcile",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 60
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/guided-setups/:id/deactivate",
+      "file": "apps/api/src/http/routes/guided-setup.ts",
+      "line": 62
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/instances/:id/workspace",
+      "file": "apps/api/src/http/routes/instance-workspace.ts",
+      "line": 23
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/instances/:id/settings",
+      "file": "apps/api/src/http/routes/instance-workspace.ts",
+      "line": 27
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/instances",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 126
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/instances",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 152
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/instances/:id",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 169
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/instances/:id/connect",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 183
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/instances/:id/status",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 214
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/instances/:id/disconnect",
+      "file": "apps/api/src/http/routes/instances.ts",
+      "line": 229
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/instances/:id/partner-activate",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 161
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/attendance-catalog",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 173
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/destination",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 179
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/integrations/chatwoot/destination",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 182
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/retry",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 185
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/jobs/:id/reconcile",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 206
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/sources",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 226
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 231
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/integrations/chatwoot/account",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 249
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/inboxes",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 262
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/connections",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 283
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/agents",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 295
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/agents",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 300
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/connections/:id/reconcile",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 326
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/integrations/chatwoot/connections/:id",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 339
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/integrations/chatwoot/connections/:id",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 340
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/jobs/summary",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 359
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/jobs",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 362
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/jobs/:id/retry",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 373
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/instances/:id/activate",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 392
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/webhooks/whatsapp/:id",
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "line": 411
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/media-custody/receipts",
+      "file": "apps/api/src/http/routes/media-custody.ts",
+      "line": 33
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/media-custody/receipts/:id",
+      "file": "apps/api/src/http/routes/media-custody.ts",
+      "line": 36
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/media-custody/receipts/:id/retention",
+      "file": "apps/api/src/http/routes/media-custody.ts",
+      "line": 37
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/media",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 298
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/channels/:id/media/:mediaId",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 316
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/partner-media",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 326
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/partner-text",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 335
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/conversations/:id/qr-outbound-observations",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 349
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/conversations/:id/qr-dispatch-attempts",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 355
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/qr-dispatch-attempts/:id/abandon",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 361
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/qr-outbound-observations/:id/abandon",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 367
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/messages/:id/retry",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 373
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/media/:id",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 397
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/text",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 424
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/channels",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 459
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/channels/:id/templates",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 470
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/channels/:id/templates/:templateId/status",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 483
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/templates",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 495
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/channels/:id/conversations",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 511
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/conversations/:id/messages",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 524
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/messaging/conversations/:id",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 537
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/messaging/channels/:id/messages",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 546
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/messaging/channels/:id/automation",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 576
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/messaging/conversations/:id/mode",
+      "file": "apps/api/src/http/routes/messaging.ts",
+      "line": 594
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/meta-onboarding",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 28
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/meta-onboarding/start",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 29
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/meta-onboarding/complete",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 30
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/meta-onboarding/:id/revoke",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 31
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/meta-onboarding/:id/refresh",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 32
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/meta-onboarding/:id/register",
+      "file": "apps/api/src/http/routes/meta-onboarding.ts",
+      "line": 33
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/webhooks/meta",
+      "file": "apps/api/src/http/routes/meta-webhooks.ts",
+      "line": 64
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:remoteConversationId/attendance",
+      "file": "apps/api/src/http/routes/nico-takeovers.ts",
+      "line": 23
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:remoteConversationId/takeovers",
+      "file": "apps/api/src/http/routes/nico-takeovers.ts",
+      "line": 25
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:remoteConversationId/takeovers/cancel",
+      "file": "apps/api/src/http/routes/nico-takeovers.ts",
+      "line": 31
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:remoteConversationId/takeovers/:takeoverId",
+      "file": "apps/api/src/http/routes/nico-takeovers.ts",
+      "line": 34
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/integrations/chatwoot/control/connections/:integrationId/conversations/:remoteConversationId/takeovers/:takeoverId/complete",
+      "file": "apps/api/src/http/routes/nico-takeovers.ts",
+      "line": 37
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/operations/health",
+      "file": "apps/api/src/http/routes/observability.ts",
+      "line": 12
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/partner-webhook-deliveries/:id/replay",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 44
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/partner-webhook-delivery-stats",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 45
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/partner-webhooks",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 46
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/partner-webhooks",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 47
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/v1/partner-webhooks/:id",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 48
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/partner-events",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 49
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/partner-webhook-deliveries",
+      "file": "apps/api/src/http/routes/partner-webhooks.ts",
+      "line": 50
+    },
+    {
+      "method": "GET",
+      "localPath": "/auth/config",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 191
+    },
+    {
+      "method": "POST",
+      "localPath": "/auth/login",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 198
+    },
+    {
+      "method": "GET",
+      "localPath": "/auth/session",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 213
+    },
+    {
+      "method": "POST",
+      "localPath": "/auth/logout",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 225
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/deletion/:operationId/reconcile",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 271
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/channels/:channelId/deletion/:operationId/reconcile",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 274
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/deletion-preview",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 277
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/deletion",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 279
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/deletion/:operationId",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 285
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/channels/:channelId/deletion-preview",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 288
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/channels/:channelId/deletion",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 291
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/channels/:channelId/deletion/:operationId",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 294
+    },
+    {
+      "method": "GET",
+      "localPath": "/users/:id/password-reset-preview",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 311
+    },
+    {
+      "method": "POST",
+      "localPath": "/users/:id/password-reset",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 313
+    },
+    {
+      "method": "GET",
+      "localPath": "/groups",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 315
+    },
+    {
+      "method": "GET",
+      "localPath": "/commercial-plans",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 317
+    },
+    {
+      "method": "POST",
+      "localPath": "/commercial-plans",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 319
+    },
+    {
+      "method": "POST",
+      "localPath": "/commercial-plans/:id/versions",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 321
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/commercial-plan",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 323
+    },
+    {
+      "method": "PUT",
+      "localPath": "/organizations/:id/commercial-plan",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 325
+    },
+    {
+      "method": "POST",
+      "localPath": "/groups",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 327
+    },
+    {
+      "method": "PUT",
+      "localPath": "/groups/:id/organizations",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 329
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/groups/:id",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 331
+    },
+    {
+      "method": "GET",
+      "localPath": "/groups/:id/removal-preview",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 333
+    },
+    {
+      "method": "DELETE",
+      "localPath": "/groups/:id",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 335
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 337
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 349
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/organizations/:id",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 359
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/memberships",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 366
+    },
+    {
+      "method": "PUT",
+      "localPath": "/organizations/:id/memberships",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 387
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/monitor",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 398
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/support-acknowledgment",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 415
+    },
+    {
+      "method": "GET",
+      "localPath": "/organizations/:id/channels",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 426
+    },
+    {
+      "method": "POST",
+      "localPath": "/organizations/:id/channels/:channelId/archive",
+      "file": "apps/api/src/http/routes/platform.ts",
+      "line": 434
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/provider-accounts",
+      "file": "apps/api/src/http/routes/provider-accounts.ts",
+      "line": 74
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/support/tickets",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 36
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/support/tickets",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 37
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/support/tickets/:id",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/support/tickets/:id/replies",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 39
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/v1/support/tickets/:id",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 40
+    },
+    {
+      "method": "GET",
+      "localPath": "/support/tickets",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 49
+    },
+    {
+      "method": "GET",
+      "localPath": "/support/tickets/:id",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 50
+    },
+    {
+      "method": "POST",
+      "localPath": "/support/tickets/:id/replies",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 51
+    },
+    {
+      "method": "PATCH",
+      "localPath": "/support/tickets/:id",
+      "file": "apps/api/src/http/routes/support.ts",
+      "line": 52
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/organization/overview",
+      "file": "apps/api/src/http/routes/tenant-operations.ts",
+      "line": 27
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/organization/operations",
+      "file": "apps/api/src/http/routes/tenant-operations.ts",
+      "line": 50
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 94
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 97
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation/pause",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 101
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation/resume",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 105
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation/dispatch-attempts/:attemptId/abandon",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 109
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/whatsapp-group-automation/observations/:observationId/abandon",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 114
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/whatsapp-group-events-configuration",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 120
+    },
+    {
+      "method": "GET",
+      "localPath": "/v1/channels/:id/whatsapp-groups",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 123
+    },
+    {
+      "method": "POST",
+      "localPath": "/v1/channels/:id/whatsapp-groups/refresh",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 128
+    },
+    {
+      "method": "PUT",
+      "localPath": "/v1/channels/:id/whatsapp-groups/selection",
+      "file": "apps/api/src/http/routes/whatsapp-groups.ts",
+      "line": 131
+    }
+  ],
+  "routeLiteralInventoryCaveat": "Static local route strings; registration prefixes and dynamic routes must also be checked in app.ts/OpenAPI. Not a count of distinct externally exposed endpoints.",
+  "automationNodeInventory": [
+    {
+      "type": "start",
+      "label": "Mensagem recebida",
+      "category": "TRIGGERS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:46"
+    },
+    {
+      "type": "message",
+      "label": "Enviar texto",
+      "category": "CONVERSATION",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:47"
+    },
+    {
+      "type": "directory-menu",
+      "label": "Atendentes da caixa",
+      "category": "INPUTS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:48"
+    },
+    {
+      "type": "input",
+      "label": "Capturar resposta",
+      "category": "INPUTS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:49"
+    },
+    {
+      "type": "menu",
+      "label": "Menu textual",
+      "category": "INPUTS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:52"
+    },
+    {
+      "type": "condition",
+      "label": "Condição",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:56"
+    },
+    {
+      "type": "switch",
+      "label": "Decidir por vários valores",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:57"
+    },
+    {
+      "type": "variable",
+      "label": "Definir variável",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:58"
+    },
+    {
+      "type": "http",
+      "label": "Consulta HTTPS",
+      "category": "INTEGRATIONS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:62"
+    },
+    {
+      "type": "sql",
+      "label": "Consulta SQL",
+      "category": "INTEGRATIONS",
+      "creationAvailability": "UNAVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:63"
+    },
+    {
+      "type": "code",
+      "label": "JavaScript isolado",
+      "category": "LOGIC",
+      "creationAvailability": "UNAVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:64"
+    },
+    {
+      "type": "delay",
+      "label": "Aguardar",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:68"
+    },
+    {
+      "type": "subflow",
+      "label": "Subflow versionado",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:69"
+    },
+    {
+      "type": "handoff",
+      "label": "Atendimento humano",
+      "category": "HUMAN",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:70"
+    },
+    {
+      "type": "end",
+      "label": "Encerrar",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:71"
+    },
+    {
+      "type": "media",
+      "label": "Enviar mídia",
+      "category": "CONVERSATION",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:72"
+    },
+    {
+      "type": "schedule",
+      "label": "Horário",
+      "category": "LOGIC",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:73"
+    },
+    {
+      "type": "tag",
+      "label": "Adicionar etiqueta",
+      "category": "HUMAN",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:74"
+    },
+    {
+      "type": "attribute",
+      "label": "Definir atributo",
+      "category": "HUMAN",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:75"
+    },
+    {
+      "type": "note",
+      "label": "Nota interna",
+      "category": "HUMAN",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:76"
+    },
+    {
+      "type": "resolve",
+      "label": "Resolver e encerrar",
+      "category": "HUMAN",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:77"
+    },
+    {
+      "type": "domain",
+      "label": "CRM: lead, tarefa ou reunião",
+      "category": "INTEGRATIONS",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:78"
+    },
+    {
+      "type": "data-set",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "data-rename",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "data-pick",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "data-merge",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "data-map",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "data-filter",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "json-parse",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "json-stringify",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "expression",
+      "category": "DATA",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-data-v2.ts:2"
+    },
+    {
+      "type": "ai-generate",
+      "category": "AI",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:65"
+    },
+    {
+      "type": "ai-classify",
+      "category": "AI",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:65"
+    },
+    {
+      "type": "ai-extract",
+      "category": "AI",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:65"
+    },
+    {
+      "type": "ai-summarize",
+      "category": "AI",
+      "creationAvailability": "AVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:65"
+    },
+    {
+      "type": "ai-agent",
+      "category": "AI",
+      "creationAvailability": "UNAVAILABLE",
+      "existingGraphsPreserved": true,
+      "source": "packages/contracts/src/automation-node-definitions.ts:65"
+    }
+  ],
+  "automationNodeCaveat": "Palette availability is separate from runtime compatibility. Capabilities, flags, credentials, supported graph versions and destination authority still apply.",
+  "routeFiles": [
+    "apps/api/src/http/routes/api-keys.ts",
+    "apps/api/src/http/routes/attendance-local.ts",
+    "apps/api/src/http/routes/attendance-resume.ts",
+    "apps/api/src/http/routes/auth.ts",
+    "apps/api/src/http/routes/automation-imports.ts",
+    "apps/api/src/http/routes/automation-packages.ts",
+    "apps/api/src/http/routes/automation-webhooks.ts",
+    "apps/api/src/http/routes/automations.ts",
+    "apps/api/src/http/routes/channels.ts",
+    "apps/api/src/http/routes/chatwoot-control.ts",
+    "apps/api/src/http/routes/chatwoot-embed.ts",
+    "apps/api/src/http/routes/console-auth.ts",
+    "apps/api/src/http/routes/credentials.ts",
+    "apps/api/src/http/routes/flow-delegation.ts",
+    "apps/api/src/http/routes/flow-native.ts",
+    "apps/api/src/http/routes/flows.ts",
+    "apps/api/src/http/routes/group-removal.ts",
+    "apps/api/src/http/routes/guided-setup.ts",
+    "apps/api/src/http/routes/instance-workspace.ts",
+    "apps/api/src/http/routes/instances.ts",
+    "apps/api/src/http/routes/integrations.ts",
+    "apps/api/src/http/routes/media-custody.ts",
+    "apps/api/src/http/routes/messaging.ts",
+    "apps/api/src/http/routes/meta-onboarding.ts",
+    "apps/api/src/http/routes/meta-webhooks.ts",
+    "apps/api/src/http/routes/nico-takeovers.ts",
+    "apps/api/src/http/routes/observability.ts",
+    "apps/api/src/http/routes/partner-webhooks.ts",
+    "apps/api/src/http/routes/platform.ts",
+    "apps/api/src/http/routes/provider-accounts.ts",
+    "apps/api/src/http/routes/support.ts",
+    "apps/api/src/http/routes/tenant-operations.ts",
+    "apps/api/src/http/routes/whatsapp-groups.ts"
+  ],
+  "frontendPageFiles": [
+    "apps/web/src/pages/ApiKeys.tsx",
+    "apps/web/src/pages/ApiWebhooks.tsx",
+    "apps/web/src/pages/AttendanceDiagnosticNotice.tsx",
+    "apps/web/src/pages/AttendanceResumeDialog.tsx",
+    "apps/web/src/pages/AutomationStudio.tsx",
+    "apps/web/src/pages/AutomationVersions.tsx",
+    "apps/web/src/pages/ChannelDetail.tsx",
+    "apps/web/src/pages/Channels.tsx",
+    "apps/web/src/pages/Company.tsx",
+    "apps/web/src/pages/ConnectionDetail.tsx",
+    "apps/web/src/pages/Connections.tsx",
+    "apps/web/src/pages/ConversationFacts.tsx",
+    "apps/web/src/pages/Credentials.tsx",
+    "apps/web/src/pages/Dashboard.tsx",
+    "apps/web/src/pages/Flows.tsx",
+    "apps/web/src/pages/Integrations.tsx",
+    "apps/web/src/pages/Login.tsx",
+    "apps/web/src/pages/Messaging.tsx",
+    "apps/web/src/pages/MetaConnect.tsx",
+    "apps/web/src/pages/NewAutomation.tsx",
+    "apps/web/src/pages/NewChannel.tsx",
+    "apps/web/src/pages/NewConnection.tsx",
+    "apps/web/src/pages/OperationalHealth.tsx",
+    "apps/web/src/pages/Operations.tsx",
+    "apps/web/src/pages/OrganizationSelect.tsx",
+    "apps/web/src/pages/Platform.tsx",
+    "apps/web/src/pages/Providers.tsx",
+    "apps/web/src/pages/Provisioning.tsx",
+    "apps/web/src/pages/QrDispatchAttempts.tsx",
+    "apps/web/src/pages/QrOutboundObservations.tsx",
+    "apps/web/src/pages/Settings.tsx",
+    "apps/web/src/pages/Support.tsx",
+    "apps/web/src/pages/Usage.tsx",
+    "apps/web/src/pages/WhatsAppGroupAutomation.tsx",
+    "apps/web/src/pages/WhatsAppGroupEventsConfiguration.tsx",
+    "apps/web/src/pages/WhatsAppGroups.tsx"
+  ],
+  "commandFiles": [
+    "apps/api/src/commands/automation-io-worker.ts",
+    "apps/api/src/commands/automation-sandbox-worker.ts",
+    "apps/api/src/commands/automation-sandbox.ts",
+    "apps/api/src/commands/automation-worker.ts",
+    "apps/api/src/commands/bootstrap.ts",
+    "apps/api/src/commands/central-catalog-maintenance.ts",
+    "apps/api/src/commands/evolution-fleet-register.ts",
+    "apps/api/src/commands/freeze-reply-cohort.ts",
+    "apps/api/src/commands/history-import-worker.ts",
+    "apps/api/src/commands/legacy-flow-migrate.ts",
+    "apps/api/src/commands/lifecycle-worker.ts",
+    "apps/api/src/commands/messaging-channel-create.ts",
+    "apps/api/src/commands/messaging-worker.ts",
+    "apps/api/src/commands/operational-status.ts",
+    "apps/api/src/commands/partner-events-worker.ts",
+    "apps/api/src/commands/platform-admin-create.ts",
+    "apps/api/src/commands/reconcile-direct-reply.ts",
+    "apps/api/src/commands/review-pending-mirror.ts",
+    "apps/api/src/commands/scheduler-worker.ts",
+    "apps/api/src/commands/secure-input.ts",
+    "apps/api/src/commands/tenant-create.ts"
+  ],
+  "contractFiles": [
+    "packages/contracts/src/api-keys/schemas.ts",
+    "packages/contracts/src/attendance-catalog.ts",
+    "packages/contracts/src/attendance-destination-v2.ts",
+    "packages/contracts/src/attendance-resume-v1.ts",
+    "packages/contracts/src/attendance-v1.ts",
+    "packages/contracts/src/auth/schemas.ts",
+    "packages/contracts/src/automation-ai.ts",
+    "packages/contracts/src/automation-box-routing.ts",
+    "packages/contracts/src/automation-box-template.ts",
+    "packages/contracts/src/automation-conversation-effects.ts",
+    "packages/contracts/src/automation-data-v2.ts",
+    "packages/contracts/src/automation-domain-command.ts",
+    "packages/contracts/src/automation-entry.ts",
+    "packages/contracts/src/automation-handoff-v1.ts",
+    "packages/contracts/src/automation-http-query.ts",
+    "packages/contracts/src/automation-input.ts",
+    "packages/contracts/src/automation-inspection.ts",
+    "packages/contracts/src/automation-menu.ts",
+    "packages/contracts/src/automation-node-definitions.ts",
+    "packages/contracts/src/automation-package.ts",
+    "packages/contracts/src/automation-schedule.ts",
+    "packages/contracts/src/automation-simulation.ts",
+    "packages/contracts/src/automation-subflow.ts",
+    "packages/contracts/src/automation-switch.ts",
+    "packages/contracts/src/automations-v1.ts",
+    "packages/contracts/src/broker/schemas.ts",
+    "packages/contracts/src/channel-operation-profile.ts",
+    "packages/contracts/src/channels-v1.ts",
+    "packages/contracts/src/commercial-plans.ts",
+    "packages/contracts/src/console/schemas.ts",
+    "packages/contracts/src/economic-groups.ts",
+    "packages/contracts/src/flow-delegation-constants.ts",
+    "packages/contracts/src/flow-delegation.ts",
+    "packages/contracts/src/flow-executions.ts",
+    "packages/contracts/src/flows.ts",
+    "packages/contracts/src/group-company-removal.ts",
+    "packages/contracts/src/guided-setup.ts",
+    "packages/contracts/src/history-import.ts",
+    "packages/contracts/src/history-sync-v2.ts",
+    "packages/contracts/src/index.ts",
+    "packages/contracts/src/instances/schemas.ts",
+    "packages/contracts/src/integrations/control.ts",
+    "packages/contracts/src/integrations/destinations.ts",
+    "packages/contracts/src/integrations/embed.ts",
+    "packages/contracts/src/integrations/nico-takeovers.ts",
+    "packages/contracts/src/integrations/schemas.ts",
+    "packages/contracts/src/lifecycle.ts",
+    "packages/contracts/src/media-custody.ts",
+    "packages/contracts/src/messaging/schemas.ts",
+    "packages/contracts/src/oia-visual-reconstruction.ts",
+    "packages/contracts/src/operator-reception.ts",
+    "packages/contracts/src/pagination.ts",
+    "packages/contracts/src/problems.ts",
+    "packages/contracts/src/provider-accounts/schemas.ts",
+    "packages/contracts/src/support.ts",
+    "packages/contracts/src/whatsapp-groups.ts"
+  ],
+  "multiTenantAcceptance": [
+    "Three synthetic tenants A/B active C suspended",
+    "At least two sessions in one tenant and distinct JR accounts/inboxes",
+    "Same display name across tenants, scoped opaque session/message IDs",
+    "Cross-tenant credentials/channel/session/events/media/groups denied",
+    "Revocation/suspension/owner change during external I/O revalidated",
+    "Worker fairness, quotas, leases and shards preserved",
+    "Unknown attempts never replayed automatically",
+    "Legacy BAILEYS and META preserved during clean install and upgrade"
+  ]
+}

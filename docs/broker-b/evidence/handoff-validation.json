@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "scope": "static handoff and synthetic contracts only",
+  "checks": [
+    "14 JSON files, source pins, inventories and two cryptographic contract vectors",
+    "79 distinct acceptance scenarios; status consistent with implementation state",
+    "74 local document links",
+    "Two YAML compositions; 17 services, private topology, ownership-safe defaults and worker wiring",
+    "Compose CLI config --quiet accepted both files with all profiles and synthetic variables; no runtime started"
+  ],
+  "application_runtime_validated": false,
+  "review": "R01",
+  "checked_at_utc": "2026-12-02T15:40:35.670816+00:00",
+  "compose_cli_version": "v2.39.4",
+  "compose_cli_sha256": "7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114b08afb6d",
+  "python_yaml_version": "6.0.3",
+  "production_access": false
+}

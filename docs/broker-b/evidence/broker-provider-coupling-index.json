@@ -1,0 +1,6517 @@
+{
+  "sourceRepository": "ClaudioHideki/BrokerJRCIA",
+  "sourceCommit": "029818594b846ed0314d54c79d38239ddf5ec65a",
+  "targetRepository": "weltonJRC/BROKER-B-",
+  "auditMode": "READ_ONLY",
+  "scope": "static source evidence and proposed preservation gates; no implementation or live proof",
+  "warning": "Lexical index is not a replacement list. Keep historical migrations and Evolution codecs; interpret each occurrence using broker-provider-audit.md.",
+  "providerDecision": {
+    "defaultNewBrokerB": "WAHA_GOWS",
+    "keepLegacy": [
+      "BAILEYS",
+      "META"
+    ],
+    "canonicalChannelProvider": "QR"
+  },
+  "files": [
+    {
+      "file": "apps/api/drizzle/migrations/0003_providers_and_instances.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0003_providers_and_instances.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0005_admin_onboarding_rls.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 6,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 10,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0005_admin_onboarding_rls.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0010_platform_administration.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 43,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0010_platform_administration.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0013_generic_messaging.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 9,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0013_generic_messaging.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0030_instance_archive.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 25,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0030_instance_archive.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0032_lifecycle_deletion.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 192,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 741,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 768,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0032_lifecycle_deletion.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0038_group_company_removal.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 26,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0038_group_company_removal.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0046_central_transport.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 13,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0046_central_transport.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0049_qr_outbound_observations.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 54,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0049_qr_outbound_observations.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0055_complete_native.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 31,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 142,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0055_complete_native.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0056_evolution_engine_fleet.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 191,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 14,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 15,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 30,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 34,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 45,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 46,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 47,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 48,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 50,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 51,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 52,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 53,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 54,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 55,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 58,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 64,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 66,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 70,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 72,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 76,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 77,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 78,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 81,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 82,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 85,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 86,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 94,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 95,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 97,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 99,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 102,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 104,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 108,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 109,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 111,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 112,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 116,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 117,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 120,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 125,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 127,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 128,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 130,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 131,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 132,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 135,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 136,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 142,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 143,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 144,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 145,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 148,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 152,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 154,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 157,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 158,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 160,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 163,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 165,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 167,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 169,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 171,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 176,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 178,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 181,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 184,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 187,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 188,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 193,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 196,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 199,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 200,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 202,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 203,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 205,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 207,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 209,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 214,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 217,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 218,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 219,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 220,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 221,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 228,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 229,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 231,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 232,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 234,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 235,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 237,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 238,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 239,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 242,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 245,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 247,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 250,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 252,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 254,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 257,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 258,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 259,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 260,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 261,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 262,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 264,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 266,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 268,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 271,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 275,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 276,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 279,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 284,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 289,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 290,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 291,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 292,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 293,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 294,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 297,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 301,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 304,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 308,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 309,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 310,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 313,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 319,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 320,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 321,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 322,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 325,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 327,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 329,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 331,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 333,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 334,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 336,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 339,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 340,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 341,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 344,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 346,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 348,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 350,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 351,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 352,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 353,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 354,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 357,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 359,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 362,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 364,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 366,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 367,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 369,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 370,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 371,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 372,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 374,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 375,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 378,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 383,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 384,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 385,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 386,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 388,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 391,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 392,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 397,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 398,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 402,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 406,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 410,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 414,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 417,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 420,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 421,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 422,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 423,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 428,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 432,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 433,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 434,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0056_evolution_engine_fleet.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0070_partner_events.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 92,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0070_partner_events.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0072_chatwoot_campaign_intents.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 45,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0072_chatwoot_campaign_intents.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0091_history_source_authority.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 100,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 105,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 110,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 136,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 160,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 161,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0091_history_source_authority.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0092_history_source_journal.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 34,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 2,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 3,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 42,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 64,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 68,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 79,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 84,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 85,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 100,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 101,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 102,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 103,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 104,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 107,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 108,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 109,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 112,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 114,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 115,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 116,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 117,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 119,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 121,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 128,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 129,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 130,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 131,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 132,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0092_history_source_journal.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0094_history_lifecycle_compatibility.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 42,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0094_history_lifecycle_compatibility.sql"
+    },
+    {
+      "file": "apps/api/drizzle/migrations/0095_history_retention_guard.sql",
+      "category": "historical_migration",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 93,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/drizzle/migrations/0095_history_retention_guard.sql"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "category": "application",
+      "matchedLineCount": 24,
+      "matches": [
+        {
+          "line": 13,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 14,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 115,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 116,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 117,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 118,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 484,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 487,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 489,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 490,
+          "tokens": [
+            "BAILEYS",
+            "evolution"
+          ]
+        },
+        {
+          "line": 495,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 512,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 513,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 518,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 519,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 525,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 527,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 528,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 530,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 531,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 533,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 545,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 573,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 657,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/app.ts"
+    },
+    {
+      "file": "apps/api/src/commands/bootstrap.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 17,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 68,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/bootstrap.ts"
+    },
+    {
+      "file": "apps/api/src/commands/evolution-fleet-register.ts",
+      "category": "application",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 5,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 8,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 12,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/evolution-fleet-register.ts"
+    },
+    {
+      "file": "apps/api/src/commands/history-import-worker.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 8,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 30,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/history-import-worker.ts"
+    },
+    {
+      "file": "apps/api/src/commands/lifecycle-worker.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 8,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/lifecycle-worker.ts"
+    },
+    {
+      "file": "apps/api/src/commands/messaging-worker.ts",
+      "category": "application",
+      "matchedLineCount": 5,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 151,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 172,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 178,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/messaging-worker.ts"
+    },
+    {
+      "file": "apps/api/src/commands/operational-status.ts",
+      "category": "application",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 122,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 220,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 221,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 239,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/operational-status.ts"
+    },
+    {
+      "file": "apps/api/src/commands/reconcile-direct-reply.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 21,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 39,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/reconcile-direct-reply.ts"
+    },
+    {
+      "file": "apps/api/src/commands/scheduler-worker.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 13,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/scheduler-worker.ts"
+    },
+    {
+      "file": "apps/api/src/commands/tenant-create.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 16,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 80,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/commands/tenant-create.ts"
+    },
+    {
+      "file": "apps/api/src/config/env.ts",
+      "category": "application",
+      "matchedLineCount": 8,
+      "matches": [
+        {
+          "line": 11,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 40,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 41,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 162,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 163,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 181,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 234,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 235,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/config/env.ts"
+    },
+    {
+      "file": "apps/api/src/db/consolidated-runtime-schema.ts",
+      "category": "application",
+      "matchedLineCount": 10,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 24,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 48,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/db/consolidated-runtime-schema.ts"
+    },
+    {
+      "file": "apps/api/src/db/history-lifecycle-runtime-schema.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 22,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/db/history-lifecycle-runtime-schema.ts"
+    },
+    {
+      "file": "apps/api/src/db/history-source-runtime-schema.ts",
+      "category": "application",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 6,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 42,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/db/history-source-runtime-schema.ts"
+    },
+    {
+      "file": "apps/api/src/db/schema.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 46,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 512,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/db/schema.ts"
+    },
+    {
+      "file": "apps/api/src/http/routes/integrations.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 54,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/http/routes/integrations.ts"
+    },
+    {
+      "file": "apps/api/src/modules/broker/overview.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 4,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 89,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/broker/overview.ts"
+    },
+    {
+      "file": "apps/api/src/modules/channels/facade.ts",
+      "category": "application",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 34,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 85,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 105,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 135,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 143,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 280,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/channels/facade.ts"
+    },
+    {
+      "file": "apps/api/src/modules/channels/operation-profile.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 56,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/channels/operation-profile.ts"
+    },
+    {
+      "file": "apps/api/src/modules/evolution-fleet/cleanup.ts",
+      "category": "application",
+      "matchedLineCount": 18,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 10,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 13,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 14,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 15,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 24,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 34,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/evolution-fleet/cleanup.ts"
+    },
+    {
+      "file": "apps/api/src/modules/evolution-fleet/config.ts",
+      "category": "application",
+      "matchedLineCount": 21,
+      "matches": [
+        {
+          "line": 5,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 10,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 39,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 54,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 57,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 58,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 59,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 60,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 66,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 67,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 68,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 74,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 76,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 78,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/evolution-fleet/config.ts"
+    },
+    {
+      "file": "apps/api/src/modules/evolution-fleet/errors.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 6,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/evolution-fleet/errors.ts"
+    },
+    {
+      "file": "apps/api/src/modules/evolution-fleet/registration.ts",
+      "category": "application",
+      "matchedLineCount": 5,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 5,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 6,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 8,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/evolution-fleet/registration.ts"
+    },
+    {
+      "file": "apps/api/src/modules/evolution-fleet/runtime.ts",
+      "category": "application",
+      "matchedLineCount": 44,
+      "matches": [
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 17,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 30,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 35,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 36,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 38,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 46,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 48,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 53,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 55,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 58,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 62,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 66,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 68,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 70,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 72,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 73,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 74,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 76,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 79,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 81,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 83,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 84,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 92,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 104,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 111,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 120,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 122,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 123,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 143,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 144,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 150,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 153,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/evolution-fleet/runtime.ts"
+    },
+    {
+      "file": "apps/api/src/modules/flows/delegation/cutover.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 50,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/flows/delegation/cutover.ts"
+    },
+    {
+      "file": "apps/api/src/modules/flows/delegation/native-context.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 8,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/flows/delegation/native-context.ts"
+    },
+    {
+      "file": "apps/api/src/modules/flows/delegation/registration/core.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 6,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/flows/delegation/registration/core.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-import/postgres-source.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 39,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-import/postgres-source.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-import/qr-writer.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 15,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-import/qr-writer.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-import/runtime.ts",
+      "category": "application",
+      "matchedLineCount": 5,
+      "matches": [
+        {
+          "line": 5,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 13,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-import/runtime.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-import/service.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 26,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-import/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/authority.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/authority.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/connection-admission.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/connection-admission.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/live-fact.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 11,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/live-fact.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/live-media-recovery.ts",
+      "category": "application",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 10,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/live-media-recovery.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/runtime.ts",
+      "category": "application",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 37,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 40,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 110,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 147,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/runtime.ts"
+    },
+    {
+      "file": "apps/api/src/modules/history-sync/worker.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 70,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/history-sync/worker.ts"
+    },
+    {
+      "file": "apps/api/src/modules/instances/workspace.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 12,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/instances/workspace.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-campaign-service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 33,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-campaign-service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-control-auth.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 117,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 120,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 129,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-control-auth.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-control-service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 26,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-control-service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-health.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 58,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-health.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-initial-identity.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 49,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 164,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 212,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-initial-identity.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-onboarding.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 88,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 152,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 157,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-onboarding.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-routing-context.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 30,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-routing-context.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 386,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/chatwoot-worker.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 608,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 609,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/chatwoot-worker.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/direct-receipt-contract.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 8,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 12,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/direct-receipt-contract.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/direct-receipt-stores.ts",
+      "category": "application",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 22,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/direct-receipt-stores.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/embed/authorization.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 57,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/embed/authorization.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/reconcile-direct-reply.ts",
+      "category": "application",
+      "matchedLineCount": 8,
+      "matches": [
+        {
+          "line": 14,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 15,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 50,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 52,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 93,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/reconcile-direct-reply.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/review-pending-mirror.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 67,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/review-pending-mirror.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/review-pre-dispatch-mirror.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 48,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/review-pre-dispatch-mirror.ts"
+    },
+    {
+      "file": "apps/api/src/modules/integrations/runtime.ts",
+      "category": "application",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 30,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 81,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 82,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 145,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 346,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/integrations/runtime.ts"
+    },
+    {
+      "file": "apps/api/src/modules/lifecycle/service.ts",
+      "category": "application",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 157,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 160,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 169,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 179,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 180,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 192,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 226,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/lifecycle/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/credentials.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 31,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/credentials.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/dispatcher.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 172,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 173,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 191,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/dispatcher.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/origin-receipt.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 28,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/origin-receipt.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/partner-authority.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 36,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/partner-authority.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/partner-media.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 26,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/partner-media.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/partner-text.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 31,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/partner-text.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/qr-events.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 114,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/qr-events.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/qr-outbound-observation.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 50,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 135,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/qr-outbound-observation.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/qr-service.ts",
+      "category": "application",
+      "matchedLineCount": 13,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 50,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 57,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 95,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 127,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 150,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 164,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 173,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 181,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 238,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/qr-service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/repository.ts",
+      "category": "application",
+      "matchedLineCount": 12,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 131,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1192,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1281,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1297,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1373,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1385,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1396,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1510,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1750,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1811,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 1846,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/repository.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 204,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/types.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 48,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/types.ts"
+    },
+    {
+      "file": "apps/api/src/modules/messaging/worker.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 150,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 156,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/messaging/worker.ts"
+    },
+    {
+      "file": "apps/api/src/modules/observability/service.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 8,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 42,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 73,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution",
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/observability/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/organizations/bootstrap.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 34,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 95,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/organizations/bootstrap.ts"
+    },
+    {
+      "file": "apps/api/src/modules/organizations/tenant-create.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 57,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 247,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/organizations/tenant-create.ts"
+    },
+    {
+      "file": "apps/api/src/modules/platform/service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 345,
+          "tokens": [
+            "BAILEYS",
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/platform/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/provider-accounts/repository.ts",
+      "category": "application",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 11,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 64,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 70,
+          "tokens": [
+            "BAILEYS",
+            "baileys"
+          ]
+        },
+        {
+          "line": 80,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/provider-accounts/repository.ts"
+    },
+    {
+      "file": "apps/api/src/modules/provider-accounts/service.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 67,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/provider-accounts/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/automation-authority.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 28,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/automation-authority.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/automation-runtime.ts",
+      "category": "application",
+      "matchedLineCount": 10,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 33,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 92,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 160,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 172,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 191,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 425,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 458,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 459,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/automation-runtime.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/central-group-store.ts",
+      "category": "application",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 38,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 90,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/central-group-store.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/events.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 18,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/events.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/human-ingress.ts",
+      "category": "application",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 23,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/human-ingress.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/service.ts",
+      "category": "application",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 5,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 35,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 118,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 308,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 326,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/service.ts"
+    },
+    {
+      "file": "apps/api/src/modules/whatsapp-groups/webhook-configuration.ts",
+      "category": "application",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 39,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/api/src/modules/whatsapp-groups/webhook-configuration.ts"
+    },
+    {
+      "file": "apps/web/src/broker/demo.ts",
+      "category": "frontend",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 35,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 66,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 103,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 166,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/broker/demo.ts"
+    },
+    {
+      "file": "apps/web/src/broker/labels.ts",
+      "category": "frontend",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 2,
+          "tokens": [
+            "Baileys",
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/broker/labels.ts"
+    },
+    {
+      "file": "apps/web/src/channels/ChannelDeletion.tsx",
+      "category": "frontend",
+      "matchedLineCount": 5,
+      "matches": [
+        {
+          "line": 17,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 113,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 141,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/channels/ChannelDeletion.tsx"
+    },
+    {
+      "file": "apps/web/src/connections/api.ts",
+      "category": "frontend",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 30,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 35,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 68,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/connections/api.ts"
+    },
+    {
+      "file": "apps/web/src/operations/health-model.ts",
+      "category": "frontend",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 39,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 44,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 55,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 65,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/operations/health-model.ts"
+    },
+    {
+      "file": "apps/web/src/pages/Flows.tsx",
+      "category": "frontend",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 112,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/pages/Flows.tsx"
+    },
+    {
+      "file": "apps/web/src/pages/Messaging.tsx",
+      "category": "frontend",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 745,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 959,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 962,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/pages/Messaging.tsx"
+    },
+    {
+      "file": "apps/web/src/pages/NewConnection.tsx",
+      "category": "frontend",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 9,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 40,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/pages/NewConnection.tsx"
+    },
+    {
+      "file": "apps/web/src/pages/Provisioning.tsx",
+      "category": "frontend",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 7,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 73,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/pages/Provisioning.tsx"
+    },
+    {
+      "file": "apps/web/src/platform/CompanyDeletion.tsx",
+      "category": "frontend",
+      "matchedLineCount": 5,
+      "matches": [
+        {
+          "line": 13,
+          "tokens": [
+            "EVOLUTION",
+            "Evolution"
+          ]
+        },
+        {
+          "line": 14,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 47,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 83,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/platform/CompanyDeletion.tsx"
+    },
+    {
+      "file": "apps/web/src/platform/GroupCompanyRemoval.tsx",
+      "category": "frontend",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 138,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 140,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/apps/web/src/platform/GroupCompanyRemoval.tsx"
+    },
+    {
+      "file": "infra/app/Dockerfile",
+      "category": "deployment",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 52,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/app/Dockerfile"
+    },
+    {
+      "file": "infra/app/compose.yaml",
+      "category": "deployment",
+      "matchedLineCount": 8,
+      "matches": [
+        {
+          "line": 10,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 79,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 80,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 91,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 95,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 97,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/app/compose.yaml"
+    },
+    {
+      "file": "infra/app/provision.mjs",
+      "category": "deployment",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 17,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/app/provision.mjs"
+    },
+    {
+      "file": "infra/dokploy/compose.fleet.yaml",
+      "category": "deployment",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 4,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/dokploy/compose.fleet.yaml"
+    },
+    {
+      "file": "infra/dokploy/compose.yaml",
+      "category": "deployment",
+      "matchedLineCount": 19,
+      "matches": [
+        {
+          "line": 40,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 42,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 48,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 160,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 161,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 402,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 403,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 405,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 406,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 440,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 441,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 508,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 580,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 581,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 597,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 602,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 612,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 615,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/dokploy/compose.yaml"
+    },
+    {
+      "file": "infra/evolution/Dockerfile",
+      "category": "deployment",
+      "matchedLineCount": 16,
+      "matches": [
+        {
+          "line": 7,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 20,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 24,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 26,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 30,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 32,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 33,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 34,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/Dockerfile"
+    },
+    {
+      "file": "infra/evolution/artifacts.mjs",
+      "category": "deployment",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 60,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 62,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/artifacts.mjs"
+    },
+    {
+      "file": "infra/evolution/database-host.mjs",
+      "category": "deployment",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 6,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/database-host.mjs"
+    },
+    {
+      "file": "infra/evolution/entrypoint.mjs",
+      "category": "deployment",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 10,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 14,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 23,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 59,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/entrypoint.mjs"
+    },
+    {
+      "file": "infra/evolution/main-child.mjs",
+      "category": "deployment",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 37,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/main-child.mjs"
+    },
+    {
+      "file": "infra/evolution/record-build.mjs",
+      "category": "deployment",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 10,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/infra/evolution/record-build.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/dispatcher.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 6,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/dispatcher.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/engine-composition.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 34,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/engine-composition.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/engine-host.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 6,
+      "matches": [
+        {
+          "line": 9,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 50,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 83,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 112,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 197,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/engine-host.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/engine-overlay.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 10,
+          "tokens": [
+            "baileys"
+          ]
+        },
+        {
+          "line": 37,
+          "tokens": [
+            "baileys"
+          ]
+        },
+        {
+          "line": 65,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 83,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/engine-overlay.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/history-media-download.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 5,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 13,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/history-media-download.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/history-media-worker.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 2,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 5,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/history-media-worker.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/history-projection.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 111,
+          "tokens": [
+            "Baileys"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/history-projection.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/history-source-journal.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 8,
+      "matches": [
+        {
+          "line": 82,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 88,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 90,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 93,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 96,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 105,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 142,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 155,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/history-source-journal.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/history-source-media.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 79,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 88,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 99,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 102,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 117,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 122,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 130,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/history-source-media.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/hook.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 5,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/hook.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/journal.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 9,
+      "matches": [
+        {
+          "line": 65,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 80,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 84,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 99,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 103,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 104,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 106,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 114,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 119,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/journal.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/overlay.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 14,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/overlay.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/postgres-authority.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 31,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/postgres-authority.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/runtime-lifecycle.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/runtime-lifecycle.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/webhook-overlay.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 11,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/webhook-overlay.mjs"
+    },
+    {
+      "file": "integrations/evolution-origin-journal/src/webhook-ownership.mjs",
+      "category": "origin_capture",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 18,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/integrations/evolution-origin-journal/src/webhook-ownership.mjs"
+    },
+    {
+      "file": "packages/contracts/src/broker/schemas.ts",
+      "category": "public_contract",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 26,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/contracts/src/broker/schemas.ts"
+    },
+    {
+      "file": "packages/contracts/src/instances/schemas.ts",
+      "category": "public_contract",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 5,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/contracts/src/instances/schemas.ts"
+    },
+    {
+      "file": "packages/contracts/src/messaging/schemas.ts",
+      "category": "public_contract",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 65,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/contracts/src/messaging/schemas.ts"
+    },
+    {
+      "file": "packages/providers/src/contracts/provider.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 12,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/contracts/provider.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/client.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 35,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 4,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 12,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 16,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 21,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 24,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 35,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 39,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 41,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 61,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 69,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        },
+        {
+          "line": 73,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 79,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 90,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 94,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 97,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 106,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 117,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 120,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 126,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 142,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 165,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 172,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 180,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 187,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 213,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 216,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 221,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 224,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 227,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 229,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 237,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 238,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/client.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/evolution-provider-adapter.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 22,
+      "matches": [
+        {
+          "line": 16,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 17,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 18,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 19,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 28,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 38,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 48,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "EVOLUTION",
+            "evolution"
+          ]
+        },
+        {
+          "line": 69,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 70,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 72,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 77,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 84,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 87,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 116,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 134,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 196,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 208,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 216,
+          "tokens": [
+            "BAILEYS"
+          ]
+        },
+        {
+          "line": 221,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/evolution-provider-adapter.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/group-media.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/group-media.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/group-text.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 3,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/group-text.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/groups.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 17,
+      "matches": [
+        {
+          "line": 3,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 4,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 13,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 25,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 39,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 63,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 77,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 100,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 101,
+          "tokens": [
+            "Baileys"
+          ]
+        },
+        {
+          "line": 104,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 105,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 107,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 108,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 111,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 114,
+          "tokens": [
+            "EVOLUTION"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/groups.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/mappers.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 10,
+      "matches": [
+        {
+          "line": 7,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 24,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 29,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 31,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 57,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 62,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 106,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 113,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 121,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 134,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/mappers.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/messaging.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 4,
+      "matches": [
+        {
+          "line": 1,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 22,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 33,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 59,
+          "tokens": [
+            "Evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/messaging.ts"
+    },
+    {
+      "file": "packages/providers/src/evolution/workspace.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 15,
+      "matches": [
+        {
+          "line": 2,
+          "tokens": [
+            "Evolution",
+            "evolution"
+          ]
+        },
+        {
+          "line": 49,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 54,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 56,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 64,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 72,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 73,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 75,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 76,
+          "tokens": [
+            "Evolution"
+          ]
+        },
+        {
+          "line": 83,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 85,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 87,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 105,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 113,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 120,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/evolution/workspace.ts"
+    },
+    {
+      "file": "packages/providers/src/fake/fake-provider-adapter.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 1,
+      "matches": [
+        {
+          "line": 91,
+          "tokens": [
+            "BAILEYS"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/fake/fake-provider-adapter.ts"
+    },
+    {
+      "file": "packages/providers/src/index.ts",
+      "category": "provider_adapter",
+      "matchedLineCount": 7,
+      "matches": [
+        {
+          "line": 6,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 7,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 8,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 9,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 10,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 11,
+          "tokens": [
+            "evolution"
+          ]
+        },
+        {
+          "line": 12,
+          "tokens": [
+            "evolution"
+          ]
+        }
+      ],
+      "sourceUrl": "https://github.com/ClaudioHideki/BrokerJRCIA/blob/029818594b846ed0314d54c79d38239ddf5ec65a/packages/providers/src/index.ts"
+    }
+  ],
+  "counts": {
+    "files": 150,
+    "matchingLines": 870,
+    "byCategory": {
+      "historical_migration": 17,
+      "application": 81,
+      "frontend": 11,
+      "deployment": 11,
+      "origin_capture": 16,
+      "public_contract": 3,
+      "provider_adapter": 11
+    }
+  }
+}
